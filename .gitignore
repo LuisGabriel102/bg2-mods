@@ -2,6 +2,8 @@
 !index.html
 !img/
 !img/**
+!fontes/
+!fontes/**
 !.gitignore
 !manifest.json
 !sw.js
