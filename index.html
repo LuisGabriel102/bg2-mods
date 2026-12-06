@@ -40,6 +40,10 @@
   .atalhos { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:8px; max-width:760px; margin:10px auto 4px; }
   .grande { padding:12px 10px; border-radius:14px; border:2px solid var(--rosa); background:linear-gradient(#4a1d27,#2e1218);
             color:#ffd6e3; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 0 14px #ff7aa840; }
+  .bannerRostos { display:flex; align-items:center; gap:12px; text-decoration:none; margin:10px 0; font-size:1.15rem; text-align:left; }
+  .bannerRostos .rfotos { display:flex; flex:0 0 auto; }
+  .bannerRostos .rfotos img { width:42px; height:66px; object-fit:cover; border-radius:8px; border:2px solid #e2b866; margin-left:-12px; box-shadow:0 2px 6px #000a; }
+  .bannerRostos .rfotos img:first-child { margin-left:0; }
   .grande small { display:block; font-weight:normal; font-size:.78rem; opacity:.85; font-family:Georgia, serif; }
   .grande.ouro { border-color:#e2b866; background:linear-gradient(#4a3a1d,#2e2412); color:#ffe9b8; box-shadow:none; }
   .telas { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; max-width:860px; margin:6px auto; }
@@ -324,6 +328,10 @@
     <span class="passo">2️⃣ Toque 😍 👍 🤷 ou 👎</span>
     <span class="passo">3️⃣ Pronto! ☁️ Vai sozinho pra mim</span>
   </div>
+  <a class="grande ouro bannerRostos" href="rostos/">
+    <span class="rfotos"><img src="rostos/img/original_aerie.jpg" alt=""><img src="rostos/img/original_viconia.jpg" alt=""><img src="rostos/img/original_jaheira.jpg" alt=""><img src="rostos/img/original_imoen.jpg" alt=""></span>
+    <span>🖼️ Escolher os rostos<small>toque aqui: o rosto de cada companheiro ⭐</small></span>
+  </a>
   <div class="atalhos">
     <button class="grande" id="abrirCartas">🃏 Um por vez<small>mais fácil no celular</small></button>
     <button class="grande ouro" id="abrirQuiz">🎯 Quiz rápido<small>10 perguntas e eu marco</small></button>
