@@ -3,3 +3,7 @@
 !img/
 !img/**
 !.gitignore
+!manifest.json
+!sw.js
+!icone-192.png
+!icone-512.png
