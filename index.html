@@ -1030,6 +1030,10 @@ let recado = '', timerEnvio = null;
 function aviso(t){ $('nuvem').textContent = t; }
 function agendarEnvio(){ clearTimeout(timerEnvio); aviso('☁️ Salvando…'); timerEnvio = setTimeout(enviarTudo, 3500); }
 function pacote(){ return { t: Date.now(), quando: new Date().toLocaleString('pt-BR'), notas, comentario: recado, bilhetes }; }
+// versão curta para o ntfy (acima de 4 KB ele vira anexo que some em 3 h): 1 letra por mod, na ordem alfabética dos ids
+const IDS_ORD = MODS.map(m => m.i).sort(), COD = { amei:'a', gostei:'g', naoprecisa:'p', naogostei:'n' };
+const HASH_IDS = (() => { let h = 5381; const s = IDS_ORD.join(','); for (let k = 0; k < s.length; k++) h = ((h * 33) ^ s.charCodeAt(k)) >>> 0; return h.toString(16); })();
+function pacoteCurto(){ return { t: Date.now(), quando: new Date().toLocaleString('pt-BR'), v: 2, h: HASH_IDS, k: IDS_ORD.map(i => COD[notas[i]] || '-').join(''), comentario: recado, bilhetes }; }
 function token(){
   for (const k of ['estante-switch-v1-sync-token', 'estante-ps4-v2-sync-token']) {
     let r = localStorage.getItem(k) || ''; try { const p = JSON.parse(r); if (typeof p === 'string') r = p; } catch(e) {}
@@ -1056,7 +1060,7 @@ async function acharGist(criar){
 async function enviarTudo(){
   const dados = JSON.stringify(pacote());
   let ok = false;
-  try { const r = await fetch(TOPICO, { method:'POST', body: dados }); ok = r.ok; } catch(e) {}
+  try { const r = await fetch(TOPICO, { method:'POST', body: JSON.stringify(pacoteCurto()) }); ok = r.ok; } catch(e) {}
   if (token()) {
     try { const id = await acharGist(true); await gh('/gists/' + id, { method:'PATCH', body: JSON.stringify({ files: { [ARQ_GIST]: { content: dados } } }) }); ok = true; } catch(e) {}
   }
