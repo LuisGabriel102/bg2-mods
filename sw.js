@@ -1,6 +1,6 @@
 // Mods do BG2: guarda a página e as fotos para abrir sem internet.
 // A página sempre tenta a versão nova primeiro; sem internet usa a guardada.
-const CACHE = 'bg2mods-v7';
+const CACHE = 'bg2mods-v8';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'manifest.json', 'icone-192.png'])).then(() => self.skipWaiting()));
 });
