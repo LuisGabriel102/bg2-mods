@@ -8,13 +8,15 @@
 @font-face { font-family: Cinzel; src: url(../fontes/cinzel.woff2) format('woff2'); font-display: swap; }
 :root { --fundo:#0e0b08; --card:#1d1610; --borda:#6b5333; --ouro:#ffd36b; --texto:#fff8ea; --fraco:#e6d6bb;
         --verde:#7ee08a; --verm:#ff8a7d; --azul:#a9d4ff; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { overflow-x: hidden; max-width: 100%; }
+body, .kit, .rec, .comp, .ajuda, summary, option { overflow-wrap: anywhere; }
 html { font-size: 32px; }
 body { margin:0; background: var(--fundo); color: var(--texto); font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
        font-size: 1rem; line-height: 1.4; }
 header { position: sticky; top: 0; z-index: 5; background: #0e0b08f2; border-bottom: 3px solid var(--borda); padding: 10px 12px; }
 .abas { display:flex; gap: 10px; }
-.abas button { flex: 1; font-size: 1rem; padding: 12px 6px; border-radius: 16px; }
+.abas button { flex: 1 1 0; font-size: 1rem; padding: 10px 4px; border-radius: 16px; white-space: normal; }
 .abas button.on { background: #4a3514; border-color: var(--ouro); color: var(--ouro); font-weight: 700; }
 #placar { margin-top: 8px; font-weight: 700; padding: 8px 12px; border-radius: 14px; border: 3px solid var(--verde); color: var(--verde); }
 #placar.estourou { border-color: var(--verm); color: var(--verm); background: #3a1210; }
@@ -22,7 +24,7 @@ button, select, input { font-size: 1rem; font-family: inherit; color: var(--text
        border: 3px solid var(--borda); border-radius: 14px; padding: 10px 14px; }
 button { cursor: pointer; }
 select { width: 100%; max-width: 100%; }
-main { padding: 0 12px 40px; max-width: 1100px; margin: 0 auto; }
+main { padding: 0 10px 40px; max-width: 1100px; margin: 0 auto; width: 100%; }
 h1 { font-family: Cinzel, serif; color: var(--ouro); font-size: 1.25rem; margin: 18px 0 8px; }
 h2 { font-family: Cinzel, serif; color: var(--ouro); font-size: 1.15rem; margin: 26px 0 10px; }
 h3 { color: var(--ouro); font-size: 1.05rem; margin: 18px 0 8px; }
@@ -35,7 +37,7 @@ details.grupo > summary::-webkit-details-marker { display: none; }
 details.grupo > summary::before { content: '▶️ '; }
 details.grupo[open] > summary::before { content: '🔽 '; }
 .ferr { display:flex; flex-wrap: wrap; gap: 10px; padding: 0 14px 10px; }
-.kit { background: var(--card); border: 3px solid var(--borda); border-radius: 18px; padding: 14px; margin: 12px 14px; }
+.kit { background: var(--card); border: 3px solid var(--borda); border-radius: 18px; padding: 12px; margin: 12px 8px; }
 .kit .nm { font-weight: 800; font-size: 1.1rem; color: #fff; }
 .kit .ic { margin-right: 6px; }
 .kit .rs { margin: 8px 0; }
@@ -45,8 +47,8 @@ details.grupo[open] > summary::before { content: '🔽 '; }
 .selo.inst { color: var(--verde); border-color: #3c6e42; }
 .selo.barr { color: var(--verm); border-color: #7a3a33; }
 .selo.multi { color: var(--ouro); }
-.bts { display:flex; gap: 10px; margin-top: 10px; }
-.bts button { flex:1; padding: 12px 4px; }
+.bts { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.bts button { padding: 12px 4px; }
 .bts button.a.on { border-color: var(--verde); background: #1f4a25; }
 .bts button.x.on { border-color: var(--ouro); background: #4a3a14; }
 .bts button.n.on { border-color: var(--verm); background: #4e1d18; }
@@ -77,7 +79,7 @@ details.grupo[open] > summary::before { content: '🔽 '; }
 <header>
   <div class="abas">
     <button id="aba1" class="on">1️⃣ Classes</button>
-    <button id="aba2">2️⃣ Combinações</button>
+    <button id="aba2">2️⃣ Combinar</button>
   </div>
   <div id="placar"></div>
 </header>
