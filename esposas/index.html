@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As 7 esposas no BG2: classes e missões</title>
+<link rel="icon" href="../icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Cinzel Local'; src: url(../fontes/cinzel.woff2) format('woff2'); font-display: swap; }
+:root {
+  --couro:#1a110a; --ouro:#e7bd5f; --ouro2:#b8862b; --perg:#f4e6c4; --perg2:#ead7ab; --tinta:#21150a; --claro:#fbf1da;
+  --verde:#2e6b2a; --verde2:#3f8f39; --verm:#8e1f14; --roxo:#5b2d82; --rosa:#9c2a4f;
+  --titulo: 'Cinzel', 'Cinzel Local', Georgia, 'Times New Roman', serif;
+  --texto: 'Alegreya Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { font-size: 23px; }
+@media (max-width: 760px) { html { font-size: 21px; } }
+html, body { overflow-x: clip; max-width: 100%; }
+body { margin: 0; color: var(--claro); font-family: var(--texto); font-weight: 500; line-height: 1.4; font-size: 1rem;
+  background-color: var(--couro);
+  background-image: radial-gradient(ellipse at 50% -10%, #4a2c12 0, transparent 60%),
+    radial-gradient(ellipse at 0% 100%, #2b170a 0, transparent 50%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 7px);
+  background-attachment: fixed; }
+p, h2, h3, li { overflow-wrap: break-word; }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+.pagina { max-width: 1100px; margin: 0 auto; padding: 14px 12px 40px; }
+h1 { font-family: var(--titulo); font-weight: 900; color: var(--ouro); font-size: 1.6rem; line-height: 1.15; margin: 6px 0 10px; text-align: center;
+  text-shadow: 0 2px 0 #000, 0 0 14px #e7bd5f44; }
+.placa { background: linear-gradient(#33271b, #221910); border: 3px solid #6e5534; border-radius: 18px; padding: 16px 18px; margin-bottom: 18px;
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 6px 16px #0008; }
+.placa p { margin: 8px 0; }
+.placa b { color: var(--ouro); }
+.voltar { display: inline-block; color: #e9d7ae; font-weight: 800; text-decoration: none; padding: 10px 4px; min-height: 48px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; font-weight: 800; font-size: 1rem;
+  padding: 12px 16px; border-radius: 14px; color: #f3e3bd; background: linear-gradient(#4b3a28, #2a1f15); border: 3px solid #6e5534; text-align: center; }
+.btn.ouro { color: #2a1804; background: linear-gradient(#ffe39a, #d6a442); border-color: #fff0c0; box-shadow: 0 0 12px #e7bd5f66; font-family: var(--titulo); font-weight: 900; }
+.placar { font-weight: 800; text-align: center; font-size: 1.05rem; margin-top: 12px; }
+.placar b { color: var(--ouro); }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.indice a { color: #fff3d6; font-weight: 800; text-decoration: none; padding: 10px 14px; min-height: 48px; display: inline-flex; align-items: center;
+  border-radius: 12px; border: 3px solid #6e5534; background: #2a1f15; }
+.indice a.feito { border-color: #8fd18a; }
+
+/* cartão */
+.esp { background: linear-gradient(var(--perg), var(--perg2)); color: var(--tinta); border-radius: 20px; border: 4px solid #8a6a3a;
+  box-shadow: 0 0 0 3px #2a1a0a, 0 10px 24px #000b; overflow: hidden; margin-bottom: 30px; scroll-margin-top: 10px; }
+.cab { display: grid; grid-template-columns: 300px 1fr; }
+@media (max-width: 800px) { .cab { grid-template-columns: 1fr; } }
+.lado-ret { padding: 16px; background: radial-gradient(circle at 50% 30%, #4a2a1a, #1a0f08 80%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.moldura { width: 100%; max-width: 270px; padding: 9px; border-radius: 14px;
+  background: linear-gradient(135deg, #fff0b8, #c8952f 30%, #7a5418 55%, #e7bd5f 80%, #8a5f1c); box-shadow: 0 0 0 3px #2a1a0a, 0 8px 18px #000c; }
+.moldura img { display: block; width: 100%; aspect-ratio: 480 / 754; object-fit: cover; object-position: top; border-radius: 6px; border: 3px solid #2a1a0a; background: #120b05; }
+.papel { font-family: var(--titulo); font-weight: 900; color: var(--ouro); font-size: 1rem; letter-spacing: .06em; }
+.nota-ret { color: #f3e3bd; font-size: .9rem; font-weight: 600; text-align: center; margin: 0; }
+.nota-ret b { color: var(--ouro); }
+.veto { min-height: 48px; padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: .95rem; color: #f3e3bd; background: #2a1f15; border: 3px solid #6e5534; }
+.veto.on { color: #fff; background: #8e1f14; border-color: #ffb0a0; }
+.info { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.info h2 { font-family: var(--titulo); font-weight: 900; font-size: 1.6rem; margin: 0; color: #2a1606; line-height: 1.1; }
+.info .sub { font-weight: 800; color: #6a4e26; }
+.info p { margin: 0; }
+.rot { font-weight: 900; color: #6a1530; }
+.secao { padding: 4px 20px 18px; }
+.secao h3 { font-family: var(--titulo); font-weight: 900; font-size: 1.4rem; color: #2a1606; margin: 18px 0 10px; padding-top: 14px; border-top: 3px dashed #b99a62; }
+.opcoes { display: grid; gap: 12px; }
+.op { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: start; width: 100%; text-align: left; padding: 14px; border-radius: 16px;
+  background: #fff8e6; border: 4px solid #c9ab72; color: var(--tinta); min-height: 56px; }
+.op .letra { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-family: var(--titulo); font-weight: 900; font-size: 1.5rem;
+  color: #2a1804; background: radial-gradient(circle at 40% 35%, #fff4cf, #e2b65a 70%, #b8862b); border: 3px solid #7a5418; }
+.op .kit { font-weight: 900; font-size: 1.1rem; display: block; }
+.op .linha { display: block; margin-top: 6px; font-weight: 600; }
+.op .tag { display: inline-block; margin-top: 8px; margin-right: 6px; font-weight: 800; font-size: .9rem; padding: 3px 10px; border-radius: 999px; }
+.tag.rec { background: #ffe39a; border: 2px solid #b8862b; color: #5a3a00; }
+.tag.fila { background: #e6dcf3; border: 2px solid #8a6ab0; color: #3d2366; }
+.tag.esc { background: var(--verde2); border: 2px solid #b6f0a0; color: #fff; display: none; }
+.op.on { border-color: var(--verde2); background: #e3f1da; box-shadow: 0 0 0 3px #3f8f3955; }
+.op.on .letra { background: radial-gradient(circle at 40% 35%, #d8ffcc, #5fb357 70%, #2e6b2a); color: #fff; }
+.op.on .tag.esc { display: inline-block; }
+.minha { margin: 10px 0 0; font-weight: 700; color: #4a3418; }
+.mis-t { font-family: var(--titulo); font-weight: 900; font-size: 1.25rem; color: #6a1530; margin: 0 0 8px; }
+.bloco { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: #fff8e6; border: 2px solid #c9ab72; }
+.bloco p { margin: 4px 0; }
+.bloco ol, .bloco ul { margin: 6px 0; padding-left: 1.4em; }
+.bloco li { margin: 6px 0; }
+.v01 { font-size: .95rem; font-weight: 700; color: #6a4e26; }
+.aprov { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 600px) { .aprov { grid-template-columns: 1fr; } }
+.ap { min-height: 56px; padding: 10px; border-radius: 14px; font-weight: 900; font-size: 1rem; border: 3px solid #8a6a3a; background: #fff8e6; color: var(--tinta); }
+.ap.on[data-v=ok] { background: var(--verde2); border-color: #b6f0a0; color: #fff; }
+.ap.on[data-v=ajuste] { background: #b07a10; border-color: #ffe39a; color: #fff; }
+.ap.on[data-v=trocar] { background: var(--roxo); border-color: #d9b8ff; color: #fff; }
+textarea { width: 100%; min-height: 110px; padding: 12px 14px; margin-top: 10px; border-radius: 12px; border: 3px solid #8a6a3a; background: #fffdf5;
+  color: var(--tinta); font-weight: 700; resize: vertical; font-size: 1rem; }
+textarea::placeholder { color: #7d6540; }
+label.rot { display: block; margin-top: 14px; }
+.enviar { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 76px; font-family: var(--titulo); font-weight: 900;
+  font-size: 1.5rem; padding: 18px; border-radius: 16px; color: #fff; background: linear-gradient(#4aa244, #22561f); border: 3px solid #b6f0a0;
+  box-shadow: 0 0 18px #4aa24466, inset 0 1px 0 #ffffff55; text-shadow: 0 2px 0 #0007; }
+.status { text-align: center; margin: 14px 0 0; font-weight: 800; font-size: 1.1rem; }
+.status.ok { color: #b6f0a0; }
+#recado { background: var(--perg); }
+</style>
+</head>
+<body>
+<div class="pagina">
+<a class="voltar" href="../">← Voltar para os mods</a>
+<h1>As 7 da casa no BG2</h1>
+<div class="placa">
+  <p>Para cada uma: toque <b>A, B ou C</b> na classe (a <b>⭐</b> é a minha recomendação) e diga se <b>aprova a missão pessoal</b>. Tudo fica salvo neste celular. No fim da página, toque <b>ENVIAR</b>.</p>
+  <p>Nada está instalado. Todas entram no nível 1 e você sobe os níveis dela, então qualquer kit funciona. Na versão 0.1 entra só o começo de cada missão (a conversa e o diário); o resto vai para a 0.2.</p>
+  <button class="btn ouro" id="aceitarRec">⭐ Aceitar todas as classes recomendadas</button>
+  <div class="placar" id="placar"></div>
+  <div class="indice" id="indice"></div>
+</div>
+
+<div id="lista"></div>
+
+<div class="placa">
+  <label class="rot" for="recado" style="color:var(--ouro);margin-top:0">Algo mais, sobre todas? (opcional)</label>
+  <textarea id="recado" placeholder="Escreva aqui se quiser"></textarea>
+  <p style="margin:14px 0">Você pode enviar mesmo sem responder tudo, e enviar de novo depois.</p>
+  <button class="enviar" id="enviar">✉️ ENVIAR</button>
+  <div class="status" id="status"></div>
+</div>
+</div>
+
+<script>
+// Para trocar um retrato depois: grave a imagem nova por cima de esposas/img/<id>.jpg (mesmo nome)
+// e aumente IMGV abaixo (o celular guarda as fotos; o número novo faz ele baixar a nova).
+const IMGV = 1;
+const VERSAO = '2026-12-08a';
+const TOPICO = 'https://ntfy.sh/bg2mods-6a53ecfcf5434957-esposas';
+const CHAVE = 'bg2esposas-' + VERSAO;
+const D = [
+ {id: 'melina', n: 'Melina', papel: 'Esposa', t: 'a do Pavio', raca: 'Humana, 18 anos',
+  quem: 'Engenheira do caos: o que ela toca com raiva pega fogo. Não consola: constrói. Não mente, e o caos dela é pras coisas, nunca pra gente.',
+  onde: 'Cap. 2, Docas de Athkatla, num galpão, depois de um estrondo. Coberta de fuligem, ela mostra a engenhoca antes de dizer o que é.',
+  ret: 'Retrato já aprovado (estilo E): cabelo azul curto, olhos roxos, fuligem.',
+  cl: [
+   {k: 'Barda, Barril de Pólvora', m: 'Workshop Kitpack', por: 'Os cantos dela são estouros. Usa armas de fogo e engenhocas. É a Melina tocando a vida como pavio.', perde: 'Bater carteira fraco (combina: ela não mente).'},
+   {k: 'Barda, Treinadora de Golens', m: 'Return to Trademeet', por: 'Ela monta um golem e luta com ele. «Ela não consola: constrói.»', perde: 'Menos explosão; o golem é lento.'},
+   {k: 'Guerreira, Ferreira', m: 'Might and Guile', por: 'Forja armas na estrada. A manopla dela vira coisa de verdade.', perde: 'Perde os cantos e a magia.'}],
+  minha: 'É a única que junta explosão e engenhoca, que são o centro dela.',
+  mi: {t: 'O Coração Embaixo das Docas',
+   ferida: 'Os oito meses na rua, vendendo peça «a quem pagava e não perguntava». E o medo de ser demais.',
+   gancho: 'Nas Docas, num corpo de bandido, ela acha uma peça com a rebitagem dela. «Essa aqui é minha. Eu vendi isso com quinze anos. Pra quem?»', diario: 'A peça da Melina',
+   et: ['Seguir as peças vendidas: quem comprou foi o tio dela, que revendeu a uma seita que se reúne no esgoto das Docas.',
+    'O tio aparece. Ela não toca nele: o caos é pras coisas. Você pode dizer: «Então ele não entra. Isso eu resolvo.»',
+    'Embaixo das Docas, as peças dela montam uma máquina que bate como um coração, no ritmo de alguma coisa enorme que dorme debaixo do porto. A seita quer acordar a coisa com o barulho certo.',
+    'A máquina só para com um estouro maior do que ela já fez. A lembrança dela: o estouro grande demais e o medo no rosto de um amigo.'],
+   fim: ['<b>Deixar ela estourar</b>, e ela pede: «Olha pra mim enquanto eu faço. Se você tiver medo, eu quero ver.» Se você não desvia o olhar, ganha a marca «viu o medo sem virar briga».',
+    '<b>Desmontar peça por peça</b> com ela: luta longa enquanto a coisa acorda devagar. Ela aprende que pode ser pequena com você.',
+    '<b>Entregar a máquina aos Magos Encapuzados.</b> Ela some na oficina a noite toda (aviso de ciúme: sentiu indiferença).'],
+   rec: 'A manopla da Melina (item nosso), feita com o que sobrou.'}},
+ {id: 'yuna', n: 'Yuna', papel: 'Esposa', t: 'a que fica', raca: 'Meia-elfa, 18 anos',
+  quem: 'A melhor maga da escola, com magia de vento e cura. Sabe a dose exata de tudo, menos de si mesma. Nunca abandona quem ama.',
+  onde: 'Cap. 2, Cortiços de Athkatla, de noite: segurando a mão de uma velha que morre sozinha. Depois pergunta como você está, e espera a resposta.',
+  ret: 'Corrigi pelo dossiê: olhos verdes (o render tinha azuis) e manto cinza da Catedral com barra azul-escura (no lugar do vestido azul).',
+  cl: [
+   {k: 'Clériga/Maga, Abjuradora de Mystra', m: 'Magic Battles Revised', por: 'Cura e magia de mago juntas, escudos fortes e magia mais rápida. «A força dela é gastar pouco.»', perde: 'Sobe de nível devagar (duas classes).'},
+   {k: 'Clériga, Guardiã da Trama de Mystra', m: 'Faiths and Powers', por: 'A melhor curadora das três. Ela é a curadora da casa.', perde: 'Perde a lâmina de vento (magia de mago).'},
+   {k: 'Clériga/Patrulheira, Cavaleira do Vento de Shaundakul', m: 'Faiths and Powers', por: 'Deus do vento. O arco faz o papel da «lâmina invisível que corta de longe».', perde: 'Perde a magia de mago; fica mais lutadora.'}],
+  minha: 'Só ela tem as duas metades da Yuna: a cura e a magia de vento.',
+  mi: {t: 'A Velha Que Ninguém Veio Buscar',
+   ferida: 'A vizinha que morreu sozinha, e o silêncio que ela guardou quando viu alguém escurecer.',
+   gancho: 'Dias depois do encontro, ela quer enterrar a velha dos Cortiços. O corpo não está mais no barraco. A vizinha diz que viu a velha andando de noite, contando portas.', diario: 'A velha dos Cortiços',
+   et: ['De noite, nos Cortiços, gente sozinha some. Sempre quem ninguém vai procurar.',
+    'A Medida da Yuna não consegue medir a coisa que veste a velha. Não é morto-vivo: é algo que conta. Ele mede os abandonados e leva quem não faz falta.',
+    'A conta tem dono: um livro-caixa da Casa Tavaren. A mãe dela, a Senhora Ilsane, paga para que dívidas «sumam» sem barulho, e a coisa come o que sobra.',
+    'A coisa oferece um trato à Yuna: ela deixa de sentir que precisa ser necessária. É o que ela mais quer, e o que ela mais teme.'],
+   fim: ['<b>Ela fala.</b> Na frente da mãe, em voz alta. A casa para. Ela perde a licença de magia paga pela família, e ganha você. (Desta vez ela não cala.)',
+    '<b>Ela cala</b> para proteger a família. Segue com você, mas passa a mexer no brinco quando fala da mãe: está mentindo para si.',
+    '<b>Você fala por ela.</b> Ela agradece e fica magoada: «Eu queria ter dito.»'],
+   rec: 'O bilhete de uma linha que ela guarda («mole de tanto reler») passa a ser seu.'}},
+ {id: 'malenia', n: 'Malenia', papel: 'Esposa', t: 'a que ninguém toca', raca: 'Meia-elfa (krevanor, tipo tiefling), 21 anos',
+  quem: 'Chifres pequenos, olhos âmbar, temida a vida toda por nada que fez. A Fera a vira força pura, e o veneno sai sozinho. Pra ela, toque é sagrado.',
+  onde: 'Cap. 2, Fortaleza de\'Arnise, na retomada dos trolls: dormindo numa viga da despensa, comendo o mel. Os chifres aparecem primeiro.',
+  ret: 'Segue o dossiê: chifres pequenos, cabelo rosado, olhos âmbar sem pupila, linhas no pescoço. Pode vetar o cabelo (ficou mais rosa que cinza).',
+  cl: [
+   {k: 'Guerreira, Kensai Furiosa', m: 'd2-randomkits', sua: 1, por: 'Santa da espada que entra em fúria animal. A fúria é a Fera; o cansaço depois é a «fome de leão».', perde: 'Sem armadura e sem arma de longe.'},
+   {k: 'Guerreira, Frenética', m: 'Derat Dawap', sua: 1, por: 'Fúria mais longa e mais bruta.', perde: 'Menos técnica de espada (a Eris some um pouco).'},
+   {k: 'Guerreira, Guerreira Abissal', m: 'Eldritch Magic', fila: 1, por: 'Sangue de abismo: é a krevanor (tipo tiefling) no corpo.', perde: 'Menos fúria; mais magia escura.'}],
+  minha: 'Foi escolha sua e é a que mais parece ela.',
+  mi: {t: 'Os Três Contratos',
+   ferida: 'Ser julgada «bicho». A boneca no chão. O medo do nojo no seu rosto.',
+   gancho: 'Na Fortaleza de\'Arnise, ela mostra o papel da Ordem do Coração Radiante com a palavra «BICHO» no lugar do nome. «Três contratos legais e o nome volta pro registro do Conselho dos Seis. Ninguém quis assinar comigo.»', diario: 'O nome da Malenia',
+   et: ['<b>Primeiro contrato:</b> caçar uma coisa que a Ordem não consegue ver: uma fome que anda no porão da Fortaleza e responde à Fera dela. Ela tem medo de que a coisa seja ela.',
+    '<b>Segundo contrato:</b> guardar uma criança tiefling nos Cortiços, que ninguém toca. É a boneca dela, ao contrário.',
+    '<b>Terceiro contrato:</b> encarar a família de quem o veneno dela matou. Eles querem ver ela se ajoelhar.',
+    'No Conselho, a Ordem pede uma condição: uma marca de ferro na mão, para todos verem que ela é «domada».'],
+   fim: ['<b>Recusar a marca</b>, mesmo sem o nome. «Quem fica, fica inteiro ou não fica.» Ela te chama de «Lobinho» na frente do Conselho.',
+    '<b>Aceitar por ela.</b> Ela tem o nome e não te perdoa fácil: você decidiu sozinho.',
+    '<b>Deixar ela escolher.</b> Ela escolhe, e pega a sua mão marcada na frente de todos.'],
+   rec: 'O nome dela escrito no registro. Abre o caminho do casamento.'}},
+ {id: 'friede', n: 'Friede', papel: 'Esposa', t: 'a que sobrevive a todos', raca: 'Elfa, uns mil anos (parece 20)',
+  quem: 'Mestra de magia: guarda toda magia que já viu, e também tudo o mais. Não esquece nada. Fala pouco, com humor seco.',
+  onde: 'Cap. 2, Cortiços, na porta da Esfera Planar, estudando a magia do Lavok há semanas. Primeira fala: «Abra a mão.»',
+  ret: 'Segue o dossiê: cabelo branco solto com enfeite de prata, olhos azul-claros, gola alta preta, brinco vermelho de gota.',
+  cl: [
+   {k: 'Maga sem kit', m: '', por: 'Todo kit proíbe alguma escola. Ela guarda todas.', perde: 'Nenhum bônus de kit.'},
+   {k: 'Maga, Mestra Combinadora', m: 'Derat Dawap', por: 'Junta duas magias numa. Mil anos de estudo dão nisso.', perde: 'Regras novas para aprender.'},
+   {k: 'Maga, Ladra de Magias', m: 'Derat Dawap', por: 'Tira magia dos magos inimigos. Combina com «ela guarda o que viu».', perde: 'Ela ficaria agressiva; a Friede não é.'}],
+  minha: 'A sem kit é a única que não corta nada do Grimório.',
+  mi: {t: 'A Página que Lembra',
+   ferida: 'Guardar tudo, sem escolher. O rosto de cada aluno morto. Ter viajado uma vida inteira com alguém sem conhecer essa pessoa.',
+   gancho: 'Depois da Esfera Planar, ela acha nas notas do Lavok uma página que não é dele, escrita na língua dos Veldren, o povo dela. «Isso é a letra do meu povo. Lavok não sabia ler isso. Alguém pôs aqui pra mim.»', diario: 'A página dos Veldren',
+   et: ['A página leva a uma biblioteca que não está em mapa nenhum: o lugar onde vai tudo o que foi esquecido.',
+    'Lá, pela primeira vez em milênios, o deus calado dos Veldren fala. Mas a voz não é de deus: é algo que come lembranças, e está com fome do Grimório dela.',
+    'A coisa oferece alívio: tirar os rostos dos alunos mortos. Ela nunca mais sentiria esse peso.',
+    'As estantes estão vivas e fecham o caminho. Cada estante é uma pessoa que alguém esqueceu.'],
+   fim: ['<b>Deixar ela entregar as lembranças.</b> Ela fica leve, e um dia também vai esquecer você.',
+    '<b>Pedir que ela fique com elas.</b> «Eu carrego metade.» Ela demora para se despedir de você e finge procurar uma página no caderno (o sinal de que gosta).',
+    '<b>Destruir a biblioteca.</b> Tudo o que foi esquecido some de vez. Ela não fala com você por um dia.'],
+   rec: 'Um «feitiço inútil» dela, só seu (faz a chaleira cantar).'}},
+ {id: 'rennala', n: 'Rennala', papel: 'Esposa', t: 'a que não se pertence', raca: 'Humana (halekhorin, tipo aasimar), uns quinhentos anos (parece 25)',
+  quem: 'Rainha sem reino. O vento obedece a ela e traz a voz de quem ela enterrou. Escolheu servir; agora aprende a querer uma coisa só pra ela.',
+  onde: 'Trono de Bhaal, Cap. 8, no cerco de Saradush: uma freira curadora que pega a espada quando o muro cai. É a Friede quem a reconhece.',
+  ret: 'Corrigi pelo dossiê: coque trançado e hábito de freira curadora sobre cota de malha, com espada (o render tinha rabo de cavalo e roupa verde).',
+  cl: [
+   {k: 'Paladina, Campeã Divina', m: 'Artisan\'s Kitpack', fila: 1, por: 'Serve qualquer fé e nunca cai. Lidera com o estandarte. Pode beber sangue sem perder a classe.', perde: 'Não lança magia de sacerdote.'},
+   {k: 'Paladina, Mártir', m: 'Artisan\'s Kitpack', fila: 1, por: 'Dá a própria vida aos aliados. É o «fica entre ele e o golpe».', perde: 'Prende ela a Ilmater, que não é a fé dela.'},
+   {k: 'Paladina, Confessora', m: 'Workshop Kitpack', fila: 1, por: 'Toque de vampiro: é a Sede do Troco dentro do kit.', perde: 'É espiã da igreja, não rainha.'}],
+  minha: 'O «nunca cai» é o que deixa a Rainha Negra existir.',
+  mi: {t: 'O Que o Vento Traz (Trono de Bhaal)',
+   ferida: 'Ter servido em vez de querer. O dever que talvez fosse medo.',
+   gancho: 'Em Saradush, depois do muro, ela diz o nome de cada soldado que caiu. Diz um nome que não estava no muro, e para. «Esse homem morreu há quatrocentos anos. O vento trouxe a voz dele hoje.»', diario: 'Os nomes do vento',
+   et: ['O vento passa a trazer vozes de um reino que não existe mais. As vozes pedem ordens.',
+    'O dono do pacto dela, o Troco, vem cobrar: a Sede foi um empréstimo, e o prazo venceu.',
+    'O Troco abre uma porta para o reino morto dela, cheio de soldados que ainda esperam a rainha.',
+    'Ela pode voltar a ser rainha de mortos para sempre, ou quebrar o pacto.'],
+   fim: ['<b>Dar o seu sangue (de Bhaal) para pagar a dívida.</b> A lâmina queima dourada. Ela fica com você, mas te deve.',
+    '<b>Dizer que ela pode querer.</b> Ela quebra o pacto e volta a envelhecer como gente. É a primeira coisa que ela quer só pra ela.',
+    '<b>Pedir que ela cumpra o dever.</b> Ela obedece e fica imóvel um instante. O romance fecha.'],
+   rec: ''}},
+ {id: 'fern', n: 'Fern', papel: 'Concubina', t: 'a aprendiz', raca: 'Humana, 18 anos',
+  quem: 'A única aprendiz da Friede: calma, séria, dá bronca e faz bico. Não segura feitiço pronto: nunca ameaça, ela atira.',
+  onde: 'Cap. 2, logo depois da Esfera Planar, procurando a Friede (ou mandada por ela): «A mestra mandou eu ver se você ainda está vivo. Está. Comeu?»',
+  ret: 'Corrigi pelo dossiê: cabelo e olhos roxos, vestido preto de gola branca e casaco escuro (o render tinha cabelo castanho, olhos azuis e vestido laranja).',
+  cl: [
+   {k: 'Maga, Artilheira', m: 'Derat Dawap', por: 'Chuva de meteoros sempre cheia. Rajada rápida e limpa. Se ela andar, os projéteis somem: «não segura feitiço pronto».', perde: 'Não aceita tendência Boa: fica Leal e Neutra.'},
+   {k: 'Feiticeira sem kit', m: '', por: 'Pode ser Boa. Não prepara magia: também é o Tiro Limpo.', perde: 'Menos poder de fogo.'},
+   {k: 'Maga, Maga de Guerra', m: 'Workshop Kitpack', fila: 1, por: 'Lança no meio da luta com defesa.', perde: 'Menos rajada.'}],
+  minha: 'Só ela tem o preço do canon dentro do kit.',
+  mi: {t: 'A Geada na Janela da Torre',
+   ferida: 'Ser vista como a sombra da mestra. «Eu não sou a mestra.»',
+   gancho: 'Chega uma carta da Friede para a Fern. A letra é da Friede, mas a Fern percebe na hora: «A mestra não escreve “querida”. Nunca escreveu.»', diario: 'A carta errada',
+   et: ['A carta leva à velha torre onde a Fern estudava sozinha.',
+    'A geada na janela escreve frases com a letra da Friede, e responde ao que a Fern pensa.',
+    'Na torre, uma coisa veste o rosto da Friede. Ela quer que a Fern vire a Friede: uma substituta perfeita.',
+    'A Fern não consegue segurar um feitiço pronto. Se ela mirar, ela atira.'],
+   fim: ['<b>Confiar no tiro dela.</b> Ela atira na coisa com o rosto da mestra, sem avisar. Depois, chora pela primeira vez, só na sua frente.',
+    '<b>Pedir que ela espere.</b> A coisa usa o tempo para fugir. Ela fica com raiva de você e com medo de si.',
+    '<b>Atirar você.</b> Ela agradece, e fica de bico por dias: «Era meu tiro.»'],
+   rec: 'Ela passa a cozinhar para você, não para a mestra.'}},
+ {id: 'ubel', n: 'Übel', papel: 'Concubina', t: 'o Corte da Certeza', raca: 'Humana, 21 anos',
+  quem: 'A esquisita da escola, de quem ninguém lembra o nome. O que ela corta uma vez, deixa de respeitar. Ela nunca corta você.',
+  onde: 'Cap. 2, Colinas de Umar, de noite, no mato: corta de longe o javali e uma mecha do seu cabelo, sem ferir. Não diz o nome nessa noite.',
+  ret: 'Corrigi pelo dossiê: cabelo verde-escuro longo e ondulado, olhos verdes meio fechados, casaco de gola alta (o render tinha cabelo e olhos cinza).',
+  cl: [
+   {k: 'Feiticeira, Espada Arcana', m: 'RPG Dungeon Kit Pack', fila: 1, por: 'No nível 6 as mãos viram arma mágica: os dois dedos em tesoura. Vê o invisível (a certeza).', perde: 'Menos magia que a feiticeira comum.'},
+   {k: 'Feiticeira, Magus', m: 'Magic Battles Revised', por: 'Magia e aço juntos.', perde: 'Sem as mãos-arma.'},
+   {k: 'Ladra, Lâmina da Alma', m: 'Might and Guile', por: 'A lâmina da mente corta mais longe a cada nível.', perde: 'Perde a magia.'}],
+  minha: '',
+  mi: {t: 'A Árvore que Ela Cortou Três Vezes',
+   ferida: 'O que ela corta, ela deixa de respeitar. Ela nunca cortou você.',
+   gancho: 'Nas Colinas de Umar, ela mostra uma árvore. «Cortei essa três vezes. Ela continua inteira. É a primeira coisa de que eu não tenho certeza, fora você.»', diario: 'A árvore inteira',
+   et: ['Na floresta, as árvores mudam de lugar de noite, e o caminho de volta some (o mato vivo, como em Darkwood).',
+    'A floresta aprende com ela: cada vez que ela corta, ela cresce mais certa.',
+    'A floresta quer que ela fique certa de você. Se ela ficar certa, ela pode te cortar.',
+    'Ela pede: «Me surpreende. Agora. Ou eu vou acabar te cortando.»'],
+   fim: ['<b>Deixar ela tentar te cortar.</b> Ela levanta os dois dedos, e não corta. «Disso aí, não. Ainda não.» A confiança sobe muito.',
+    '<b>Queimar a floresta.</b> Ela gosta do fogo e fica entediada com você (aviso de ciúme dela: tédio).',
+    '<b>Ir embora com ela sem terminar.</b> Ela ri: «Você fugiu. Isso eu não esperava.» Ela diz o nome dela de verdade nessa noite.'],
+   rec: ''}}
+];
+const LET = ['A', 'B', 'C'];
+const AP = {ok: 'Aprovo', ajuste: 'Aprovo com ajuste', trocar: 'Trocar'};
+let esc = {c: {}, m: {}, nm: {}, mais: {}, vr: {}, recado: '', enviado: ''};
+try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) esc = Object.assign(esc, s); } catch (e) {}
+const salvar = () => { localStorage.setItem(CHAVE, JSON.stringify(esc)); placar(); };
+
+document.getElementById('lista').innerHTML = D.map(e => `
+<section class="esp" id="${e.id}">
+ <div class="cab">
+  <div class="lado-ret">
+   <div class="papel">${e.papel.toUpperCase()}</div>
+   <div class="moldura"><img src="img/${e.id}.jpg?v=${IMGV}" alt="Retrato da ${e.n}" loading="lazy"></div>
+   <p class="nota-ret"><b>Retrato:</b> ${e.ret}</p>
+   <button class="veto" data-id="${e.id}">Vetar o retrato</button>
+  </div>
+  <div class="info">
+   <h2>${e.n}</h2>
+   <div class="sub">${e.t} · ${e.raca}</div>
+   <p><span class="rot">Quem é:</span> ${e.quem}</p>
+   <p><span class="rot">Onde aparece:</span> ${e.onde}</p>
+  </div>
+ </div>
+ <div class="secao">
+  <h3>Classe</h3>
+  <div class="opcoes">${e.cl.map((o, i) => `
+   <button class="op" data-id="${e.id}" data-l="${LET[i]}">
+    <span class="letra">${LET[i]}</span>
+    <span><span class="kit">${o.k}</span>${o.m ? `<span class="linha" style="color:#6a4e26">${o.m}</span>` : ''}
+     <span class="linha"><span class="rot">Por quê:</span> ${o.por}</span>
+     <span class="linha"><span class="rot">O que perde:</span> ${o.perde}</span>
+     ${i === 0 ? '<span class="tag rec">⭐ Recomendada</span>' : ''}${o.sua ? '<span class="tag rec">foi escolha sua</span>' : ''}${o.fila ? '<span class="tag fila">conferir depois da fila</span>' : ''}<span class="tag esc">✓ ESCOLHIDA</span>
+    </span>
+   </button>`).join('')}
+  </div>
+  ${e.minha ? `<p class="minha">⭐ Minha recomendação: A. ${e.minha}</p>` : '<p class="minha">⭐ Minha recomendação: A.</p>'}
+  <h3>Missão pessoal</h3>
+  <p class="mis-t">«${e.mi.t}»</p>
+  <div class="bloco"><p><span class="rot">A ferida:</span> ${e.mi.ferida}</p></div>
+  <div class="bloco"><p><span class="rot">Gancho:</span> ${e.mi.gancho}</p><p class="v01">Diário: <i>${e.mi.diario}</i> · é o que entra na v0.1</p></div>
+  <div class="bloco"><span class="rot">Etapas (v0.2):</span><ol>${e.mi.et.map(x => `<li>${x}</li>`).join('')}</ol></div>
+  <div class="bloco"><span class="rot">Final: você escolhe</span><ul>${e.mi.fim.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  ${e.mi.rec ? `<div class="bloco"><p><span class="rot">Recompensa:</span> ${e.mi.rec}</p></div>` : ''}
+  <div class="aprov">${Object.entries(AP).map(([v, t]) => `<button class="ap" data-id="${e.id}" data-v="${v}">${t}</button>`).join('')}</div>
+  <textarea class="nm" data-id="${e.id}" placeholder="Nota sobre a missão (o ajuste ou a troca). Opcional."></textarea>
+  <label class="rot" for="mais-${e.id}">Algo mais sobre ela? (classe, retrato, jeito dela...)</label>
+  <textarea class="mais" id="mais-${e.id}" data-id="${e.id}" placeholder="Escreva aqui se quiser"></textarea>
+ </div>
+</section>`).join('');
+
+function pintar() {
+  document.querySelectorAll('.op').forEach(b => b.classList.toggle('on', esc.c[b.dataset.id] === b.dataset.l));
+  document.querySelectorAll('.ap').forEach(b => b.classList.toggle('on', esc.m[b.dataset.id] === b.dataset.v));
+  document.querySelectorAll('.veto').forEach(b => { const on = !!esc.vr[b.dataset.id]; b.classList.toggle('on', on); b.textContent = on ? '✗ Retrato vetado (toque para desfazer)' : 'Vetar o retrato'; });
+}
+function placar() {
+  const nc = D.filter(e => esc.c[e.id]).length, nm = D.filter(e => esc.m[e.id]).length;
+  document.getElementById('placar').innerHTML = `Classes: <b>${nc}</b> de 7 · Missões: <b>${nm}</b> de 7`;
+  document.getElementById('indice').innerHTML = D.map(e => `<a href="#${e.id}" class="${esc.c[e.id] && esc.m[e.id] ? 'feito' : ''}">${esc.c[e.id] && esc.m[e.id] ? '✓ ' : ''}${e.n}</a>`).join('');
+}
+document.querySelectorAll('.op').forEach(b => b.onclick = () => { esc.c[b.dataset.id] = b.dataset.l; salvar(); pintar(); });
+document.querySelectorAll('.ap').forEach(b => b.onclick = () => {
+  const id = b.dataset.id; esc.m[id] = esc.m[id] === b.dataset.v ? undefined : b.dataset.v; if (!esc.m[id]) delete esc.m[id];
+  salvar(); pintar();
+  if (b.dataset.v !== 'ok' && esc.m[id]) document.querySelector(`.nm[data-id="${id}"]`).focus();
+});
+document.querySelectorAll('.veto').forEach(b => b.onclick = () => { const id = b.dataset.id; if (esc.vr[id]) delete esc.vr[id]; else esc.vr[id] = true; salvar(); pintar(); });
+document.querySelectorAll('textarea.nm').forEach(t => { t.value = esc.nm[t.dataset.id] || ''; t.oninput = () => { esc.nm[t.dataset.id] = t.value; salvar(); }; });
+document.querySelectorAll('textarea.mais').forEach(t => { t.value = esc.mais[t.dataset.id] || ''; t.oninput = () => { esc.mais[t.dataset.id] = t.value; salvar(); }; });
+const rec = document.getElementById('recado'); rec.value = esc.recado || ''; rec.oninput = () => { esc.recado = rec.value; salvar(); };
+document.getElementById('aceitarRec').onclick = () => { D.forEach(e => esc.c[e.id] = 'A'); salvar(); pintar();
+  document.getElementById('placar').insertAdjacentHTML('beforeend', '<br>⭐ Pronto: as 7 ficaram na A.'); };
+const st = document.getElementById('status');
+if (esc.enviado) { st.textContent = 'Enviado ✓ em ' + esc.enviado + '. Pode mexer e enviar de novo.'; st.className = 'status ok'; }
+document.getElementById('enviar').onclick = async () => {
+  st.className = 'status'; st.textContent = 'Enviando...';
+  const quando = new Date().toLocaleString('pt-BR');
+  const corpo = JSON.stringify({v: 1, teste: false, ver: VERSAO, t: Date.now(), quando, classes: esc.c, missoes: esc.m, notas_missao: esc.nm,
+    mais: esc.mais, retrato_vetado: esc.vr, recado: esc.recado || ''});
+  try {
+    const resp = await fetch(TOPICO, {method: 'POST', body: corpo});
+    if (!resp.ok) throw new Error(resp.status);
+    esc.enviado = quando; salvar();
+    st.className = 'status ok'; st.textContent = 'Enviado ✓ em ' + quando + '. Chegou para mim. Pode mexer e enviar de novo quando quiser.';
+  } catch (e) {
+    st.textContent = 'Não consegui enviar. Confira a internet e tente de novo (suas escolhas continuam salvas).';
+  }
+};
+pintar(); placar();
+</script>
+</body>
+</html>
