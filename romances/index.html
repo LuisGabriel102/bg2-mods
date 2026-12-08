@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro dos Romances do BG2: as parceiras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Cinzel Local'; src: url(../fontes/cinzel.woff2) format('woff2'); font-display: swap; }
+:root {
+  --couro:#1a110a; --ouro:#e7bd5f; --ouro2:#b8862b; --perg:#f4e6c4; --perg2:#ead7ab; --tinta:#21150a; --tinta2:#4a3418; --claro:#fbf1da;
+  --verde:#2e6b2a; --verde2:#3f8f39; --verm:#8e1f14; --verm2:#c0392b; --marrom:#6e5126; --azul:#24527f; --roxo:#5b2d82; --rosa:#9c2a4f;
+  --titulo: 'Cinzel', 'Cinzel Local', Georgia, 'Times New Roman', serif;
+  --texto: 'Alegreya Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { font-size: 24px; }
+@media (max-width: 760px) { html { font-size: 30px; } }
+html, body { overflow-x: clip; max-width: 100%; }
+body { margin: 0; color: var(--claro); font-family: var(--texto); font-weight: 500; line-height: 1.35; font-size: 1rem;
+  background-color: var(--couro);
+  background-image: radial-gradient(ellipse at 50% -10%, #4a2c12 0, transparent 60%),
+    radial-gradient(ellipse at 0% 100%, #2b170a 0, transparent 50%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 7px);
+  background-attachment: fixed; }
+p, h2, h3, li, blockquote { overflow-wrap: break-word; }
+svg.def { position: absolute; width: 0; height: 0; }
+button, select, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+/* topo */
+header.topo { position: sticky; top: 0; z-index: 20; background: linear-gradient(#3a2d20, #1d150e);
+  border-bottom: 4px solid var(--ouro2); box-shadow: 0 6px 18px #000c, inset 0 -2px 0 #000; }
+.topo-in { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; padding: 12px 22px; max-width: 2000px; margin: 0 auto; }
+.marca { font-family: var(--titulo); font-weight: 900; color: var(--ouro); font-size: 1.35rem; letter-spacing: .04em; line-height: 1.05;
+  text-shadow: 0 2px 0 #000, 0 0 14px #e7bd5f44; white-space: nowrap; }
+.marca small { display: block; font-size: 1rem; color: #e9d7ae; letter-spacing: .08em; margin-top: 4px; }
+.medidor { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.medidor svg { width: 56px; height: 56px; color: #ff8fb0; }
+.med-txt { font-size: 1.05rem; font-weight: 800; color: #fff3d6; }
+.med-txt b { color: var(--ouro); font-size: 1.2em; }
+.barra { position: relative; height: 28px; margin-top: 6px; border-radius: 16px; background: #0d0905; border: 3px solid #6e5534;
+  box-shadow: inset 0 3px 8px #000; overflow: hidden; }
+.barra i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 12px;
+  background: linear-gradient(#ffe8a8, #e2a93c 45%, #9b6a1a); box-shadow: 0 0 12px #f5c96a; transition: width .35s; }
+
+/* estrutura */
+.livro { display: grid; grid-template-columns: 360px 1fr; gap: 26px; max-width: 2000px; margin: 0 auto; padding: 22px; align-items: start; }
+aside.lado { position: sticky; top: 118px; max-height: calc(100vh - 136px); overflow-y: auto; padding-right: 6px; scrollbar-color: #8a6a3a #1a110a; }
+main { min-width: 0; }
+@media (max-width: 1000px) {
+  .topo-in { grid-template-columns: 1fr; gap: 10px; padding: 10px 12px; }
+  .marca { display: none; }
+  .livro { grid-template-columns: 1fr; padding: 12px 10px; }
+  aside.lado { position: static; max-height: none; overflow: visible; }
+  header.topo { position: static; }
+}
+.placa { background: linear-gradient(#33271b, #221910); border: 3px solid #6e5534; border-radius: 18px; padding: 16px 18px; margin-bottom: 18px;
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 6px 16px #0008; }
+.placa h2 { font-family: var(--titulo); color: var(--ouro); font-size: 1.15rem; margin: 0 0 10px; }
+.placa p { margin: 8px 0; }
+.placa b { color: var(--ouro); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips + .chips { margin-top: 10px; }
+.rot { font-weight: 800; color: #e9d7ae; margin: 14px 0 6px; }
+.rot:first-of-type { margin-top: 0; }
+.chip { font-weight: 800; padding: 8px 14px; border-radius: 12px; color: #f3e3bd; background: linear-gradient(#4b3a28, #2a1f15); border: 3px solid #6e5534; }
+.chip.on { color: #2a1804; background: linear-gradient(#ffe39a, #d6a442); border-color: #fff0c0; box-shadow: 0 0 12px #e7bd5f88; }
+#busca, #recado { width: 100%; padding: 12px 16px; border-radius: 12px; border: 3px solid #8a6a3a; background: var(--perg); color: var(--tinta); font-weight: 700; }
+#recado { min-height: 120px; resize: vertical; }
+#busca::placeholder, #recado::placeholder { color: #6d5530; }
+.enviar { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; font-family: var(--titulo); font-weight: 900;
+  font-size: 1.15rem; padding: 18px; border-radius: 16px; color: #fff; background: linear-gradient(#4aa244, #22561f); border: 3px solid #b6f0a0;
+  box-shadow: 0 0 18px #4aa24466, inset 0 1px 0 #ffffff55; text-shadow: 0 2px 0 #0007; }
+.enviar svg { width: 36px; height: 36px; }
+.status { text-align: center; margin: 10px 0 0; font-weight: 800; }
+.contas { display: grid; gap: 6px; }
+.conta { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-weight: 800; }
+.conta .pt { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff6dc; }
+
+/* regras */
+.regras { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 4px; padding: 0; list-style: none; }
+@media (max-width: 1250px) { .regras { grid-template-columns: 1fr; } }
+.regras li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(var(--perg), var(--perg2)); color: var(--tinta); border: 3px solid #8a6a3a; font-weight: 700; }
+.regras li svg { width: 58px; height: 58px; color: var(--rosa); }
+.regras li b { color: #6a1530; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 1250px) { .duas { grid-template-columns: 1fr; } }
+.lista-top { margin: 0; padding-left: 0; list-style: none; counter-reset: n; }
+.lista-top li { counter-increment: n; margin: 6px 0; }
+.lista-top li a { color: #fff3d6; text-decoration: none; display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; }
+.lista-top li a::before { content: counter(n) "."; color: var(--ouro); font-weight: 900; }
+.lista-top li a:hover span { text-decoration: underline; }
+.lista-top li a em { font-style: normal; color: var(--ouro); font-weight: 900; }
+
+/* cartões */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 720px), 1fr)); gap: 26px; }
+.par { position: relative; display: grid; grid-template-columns: 300px 1fr; background: linear-gradient(var(--perg), var(--perg2)); color: var(--tinta);
+  border-radius: 20px; border: 4px solid #8a6a3a; box-shadow: 0 0 0 3px #2a1a0a, 0 10px 24px #000b; overflow: hidden; scroll-margin-top: 130px; }
+@media (max-width: 900px) { .par { grid-template-columns: 1fr; } }
+.lado-ret { position: relative; padding: 18px 16px; background: radial-gradient(circle at 50% 30%, #4a2a1a, #1a0f08 80%); border-right: 4px solid #8a6a3a;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.moldura { position: relative; width: 100%; max-width: 262px; padding: 9px; border-radius: 14px;
+  background: linear-gradient(135deg, #fff0b8, #c8952f 30%, #7a5418 55%, #e7bd5f 80%, #8a5f1c);
+  box-shadow: 0 0 0 3px #2a1a0a, 0 8px 18px #000c, inset 0 0 0 2px #fff5cf88; }
+.moldura img { display: block; width: 100%; aspect-ratio: 210 / 330; object-fit: cover; object-position: top; border-radius: 6px; border: 3px solid #2a1a0a; background: #120b05; }
+.carimbo { position: absolute; top: 4px; right: -8px; transform: rotate(-7deg); font-family: var(--titulo); font-weight: 900; font-size: 1.05rem;
+  padding: 5px 12px; border-radius: 10px; border: 5px double currentColor; background: #fff6e0f2; letter-spacing: .05em; box-shadow: 0 4px 10px #0009; text-align: center; line-height: 1.1; }
+.v-FICA .carimbo { color: var(--verde); }
+.v-AJUSTE .carimbo { color: #8a5a00; }
+.v-TROCAR .carimbo { color: var(--roxo); }
+.v-SAI .carimbo { color: var(--verm2); }
+.v-BASE .carimbo { color: var(--azul); }
+.nfinal { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; font-family: var(--titulo); font-weight: 900; font-size: 1.7rem;
+  color: #2a1804; background: radial-gradient(circle at 40% 35%, #fff4cf, #e2b65a 70%, #b8862b); border: 4px solid #7a5418; box-shadow: 0 4px 10px #0006; line-height: 1; text-align: center; }
+.nfinal small { display: block; font-family: var(--texto); font-size: 1rem; font-weight: 800; }
+.nfinal.sem { font-size: 1rem; font-family: var(--texto); padding: 8px; line-height: 1.1; }
+.selos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.selo { font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 3px solid #e7bd5f; color: #fff3d6; background: #3b2408; }
+.corpo { padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.corpo h3 { font-family: var(--titulo); font-weight: 900; font-size: 1.5rem; margin: 0; color: #2a1606; line-height: 1.1; }
+.sub { font-weight: 800; color: #6a4e26; margin-top: -4px; }
+.resumo { margin: 0; font-weight: 600; }
+.fatos { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; }
+.fatos dt { font-weight: 800; color: #6a1530; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.fatos dt svg { width: 28px; height: 28px; flex: 0 0 28px; }
+.fatos dd { margin: 0; font-weight: 600; }
+@media (max-width: 1250px) { .fatos { grid-template-columns: 1fr; } .fatos dd { margin-bottom: 6px; } }
+.sit { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 0; padding: 10px 14px; border-radius: 12px; font-weight: 600; }
+.sit b { display: block; font-weight: 900; }
+.sit svg { width: 34px; height: 34px; margin-top: 2px; }
+.sit.ok { background: #dcebd2; border-left: 7px solid var(--verde2); } .sit.ok b, .sit.ok svg { color: var(--verde); }
+.sit.conserto { background: #f3e5bf; border-left: 7px solid #b07a10; } .sit.conserto b, .sit.conserto svg { color: #7a5000; }
+.sit.falhou { background: #f6dccf; border-left: 7px solid var(--verm2); } .sit.falhou b, .sit.falhou svg { color: var(--verm); }
+.caixas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 1250px) { .caixas { grid-template-columns: 1fr; } }
+.cx { margin: 0; padding: 10px 14px; border-radius: 12px; font-weight: 600; background: #fff8e6; border: 2px solid #c9ab72; }
+.cx b { display: flex; align-items: center; gap: 8px; color: #6a1530; font-weight: 900; }
+.cx b svg { width: 28px; height: 28px; }
+.cx .et { display: inline-block; margin: 4px 0 2px; padding: 2px 12px; border-radius: 999px; font-weight: 900; color: #fff; background: var(--rosa); }
+.cx.multi-n .et { background: var(--verde); } .cx.multi-s .et { background: var(--verm2); } .cx.multi-f .et { background: #a8720a; } .cx.multi-b .et { background: var(--azul); }
+.cx.casa-s .et { background: var(--verde); } .cx.casa-t .et { background: #a8720a; } .cx.casa-n .et { background: #6d6650; }
+.al { margin: 0; padding: 8px 14px; border-radius: 12px; background: #ecdfe6; border-left: 7px solid var(--rosa); font-weight: 600; }
+.al b { color: #6a1530; }
+.bts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+.bts button { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 8px; border-radius: 14px; font-weight: 800;
+  color: var(--tinta2); background: linear-gradient(#fff8e6, #ead6a6); border: 3px solid #a98a55; box-shadow: 0 3px 0 #8a6a3a; line-height: 1.1; }
+.bts button svg { width: 32px; height: 32px; flex: 0 0 32px; }
+.bts button:hover { border-color: var(--ouro2); }
+.bts button.on { color: #fff; border-color: #ffe39a; box-shadow: 0 0 0 3px #e7bd5f, 0 3px 0 #2a1a0a; }
+.bts button.q.on { background: linear-gradient(#d2547d, #7d1638); }
+.bts button.t.on { background: linear-gradient(#c79a3c, #7a5418); }
+.bts button.n.on { background: linear-gradient(#7d7566, #3d372c); }
+.par.r-q { border-color: #ff9cbc; box-shadow: 0 0 0 3px #2a1a0a, 0 0 0 7px #d2547d, 0 10px 28px #000b; }
+.par.r-t { border-color: var(--ouro); box-shadow: 0 0 0 3px #2a1a0a, 0 0 0 7px #e7bd5f, 0 10px 28px #000b; }
+.par.r-n { opacity: .72; }
+.par.r-n .moldura img { filter: grayscale(.85); }
+.oculto { display: none !important; }
+.vazio { text-align: center; font-weight: 800; color: #f3e3bd; padding: 40px; }
+@media (max-width: 760px) { .bts { grid-template-columns: 1fr; } }
+
+/* nossas personagens */
+.nossas { margin-top: 34px; }
+.nossas h2 { font-size: 1.4rem; }
+.vagas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 14px; }
+@media (max-width: 1250px) { .vagas { grid-template-columns: 1fr; } }
+.vaga { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 16px; border-radius: 20px;
+  background: linear-gradient(var(--perg), var(--perg2)); color: var(--tinta); border: 4px dashed #a98a55; box-shadow: 0 0 0 3px #2a1a0a, 0 10px 24px #000b; text-align: center; }
+.vaga .moldura { max-width: 210px; }
+.vaga .silh { display: grid; place-items: center; aspect-ratio: 210 / 330; border-radius: 6px; border: 3px solid #2a1a0a;
+  background: radial-gradient(circle at 50% 35%, #5a3a26, #1a0f08 75%); color: #e7bd5f66; }
+.vaga .silh svg { width: 70%; height: 70%; }
+.vaga h3 { font-family: var(--titulo); font-weight: 900; font-size: 1.3rem; margin: 0; color: #2a1606; }
+.vaga p { margin: 0; font-weight: 700; color: #6a4e26; }
+</style>
+</head>
+<body>
+<svg class="def" aria-hidden="true"><defs>
+  <symbol id="i-cor" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></symbol>
+  <symbol id="i-t" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8V15M12 18.5v.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-n" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-env" viewBox="0 0 24 24"><path d="M3 11l18-8-6 18-3-7z" fill="currentColor"/></symbol>
+  <symbol id="i-anel" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9 5l3-3 3 3-3 3z" fill="currentColor"/></symbol>
+  <symbol id="i-chama" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="currentColor"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></symbol>
+  <symbol id="i-pergaminho" viewBox="0 0 24 24"><path d="M6 3h11a3 3 0 0 1 3 3v1h-4v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3v-1h4V5a2 2 0 0 0-2-2z" fill="currentColor"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 22s-7-7.5-7-12.5a7 7 0 0 1 14 0C19 14.5 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff6dc"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="currentColor"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-5 3.6-8 8-8s8 3 8 8z" fill="currentColor"/></symbol>
+  <symbol id="i-coroa" viewBox="0 0 24 24"><path d="M3 18l1.5-10 5 4.5L12 5l2.5 7.5 5-4.5L21 18z" fill="currentColor"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-conserto" viewBox="0 0 24 24"><path d="M21 6.5a5 5 0 0 1-6.6 4.7L6 19.6a2 2 0 0 1-2.8-2.8l8.4-8.4A5 5 0 0 1 16.4 2l-3 3 1 3.6 3.6 1z" fill="currentColor"/></symbol>
+  <symbol id="i-falhou" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header class="topo"><div class="topo-in">
+  <div class="marca">Livro dos Romances<small>as parceiras do seu BG2</small></div>
+  <div class="medidor"><svg><use href="#i-cor"/></svg>
+    <div><div class="med-txt">Você já respondeu <b id="nResp">0</b> de <b id="nTot">0</b> parceiras</div><div class="barra"><i id="barra"></i></div></div></div>
+</div></header>
+
+<div class="livro">
+<aside class="lado">
+  <div class="placa"><h2>Mostrar</h2>
+    <div class="rot">De onde vem</div>
+    <div class="chips" id="fO"></div>
+    <div class="rot">Situação no jogo</div>
+    <div class="chips" id="fS"></div>
+    <div class="rot">Outros</div>
+    <div class="chips"><button class="chip" id="fTob">Só as que vão até o Trono de Bhaal</button><button class="chip" id="fSem">Só as sem resposta</button></div>
+    <p><input id="busca" type="search" placeholder="Procurar pelo nome..."></p>
+  </div>
+  <div class="placa"><h2>Suas respostas</h2><div class="contas" id="contas"></div></div>
+  <div class="placa"><h2>Enviar para mim</h2>
+    <p>Suas marcas ficam salvas neste navegador. Quando quiser, envie.</p>
+    <p><textarea id="recado" placeholder="Recado (se quiser): quem você quer como esposa, ideias..."></textarea></p>
+    <button class="enviar" id="enviar"><svg><use href="#i-env"/></svg>Enviar respostas</button>
+    <p class="status" id="status"></p>
+  </div>
+</aside>
+<main>
+  <div class="placa">
+    <h2>Suas regras do coração</h2>
+    <ul class="regras">
+      <li><svg><use href="#i-anel"/></svg><span>Até <b>4 esposas</b> e <b>2 concubinas</b>. Para começar uma nova, é preciso terminar com alguém.</span></li>
+      <li><svg><use href="#i-chama"/></svg><span><b>Ciúme</b> de verdade: cada uma reage do seu jeito. Ela só vai embora depois de <b>3 avisos</b> claros.</span></li>
+      <li><svg><use href="#i-casa"/></svg><span>O <b>lar</b> fica na <b>Fortaleza de'Arnise</b>. Quem não está no grupo espera lá, com cenas em casa.</span></li>
+      <li><svg><use href="#i-coroa"/></svg><span>Cada <b>casamento</b> é uma <b>missão nossa</b>: pedido, alianças, templo, festa e o final no Trono de Bhaal.</span></li>
+    </ul>
+  </div>
+  <div class="duas">
+    <div class="placa"><h2>Como ler cada cartão</h2>
+      <p>O <b>carimbo</b> é o veredito da peneira das histórias (que você aprovou). A <b>nota</b> é a mesma da peneira (de 1 a 5).</p>
+      <p><b>Vários romances</b>: diz se o mod tem regra própria que termina o romance dela quando existe outro. <b>Ciúme</b>: o jeito dela, tirado do texto do mod, para o nosso sistema.</p>
+      <p>Marque <b>Quero</b>, <b>Talvez</b> ou <b>Não quero</b> em cada uma e envie.</p>
+    </div>
+    <div class="placa"><h2>As 5 mais bem avaliadas</h2><ol class="lista-top" id="top"></ol>
+      <p id="resumoN"></p></div>
+  </div>
+  <div class="placa"><h2>Várias ao mesmo tempo: como está hoje</h2>
+    <p><b>Hoje não funciona.</b> O "Romance Cheats" falhou na instalação, e entrou um componente (crossmod nº 2) que faz os romances dos mods se cancelarem.</p>
+    <p><b>Na reinstalação:</b> o crossmod nº 2 sai; o Romance Cheats entra sozinho e cedo (ele só cobre as parceiras do jogo base). Para as dos mods com regra própria, fazemos um patch nosso, uma por uma, só nas que você quiser.</p>
+  </div>
+  <div class="grade" id="grade"></div>
+  <p class="vazio oculto" id="vazio">Nenhuma parceira com esses filtros.</p>
+
+  <section class="nossas placa">
+    <h2>Nossas personagens</h2>
+    <p>Além das parceiras dos mods, vamos poder <b>criar parceiras nossas</b>, do zero, como você faz no projeto Alderyn.</p>
+    <p>Cada uma terá história, voz, missão própria, romance até o Trono de Bhaal e um jeito próprio de lidar com o ciúme.</p>
+    <p>Já nascem prontas para as suas regras: casamento como missão, lar em de'Arnise e conversas com as outras parceiras.</p>
+    <div class="vagas" id="vagas"></div>
+  </section>
+  <div class="placa" id="fora"></div>
+</main>
+</div>
+
+<script>
+const D = {"versao":"2026-12-08a","par":[{"i":"aerie","n":"Aerie","rc":"Elfa alada (avariel) · clériga e maga","orig":"base","de":"Jogo base, com dois mods que aumentam: Asas (mais da Aerie) e Pacote de flertes","onde":"Capítulo 2, no circo do Passeio de Waukeen, em Athkatla.","quem":"Doce, tímida e insegura: perdeu as asas e se sente presa ao chão. Gagueja quando fica nervosa e cresce muito ao longo do jogo, ganhando coragem com você.","tam":"Romance completo do jogo, com dezenas de conversas. O Asas soma ~2.150 falas e uma missão própria; os flertes somam mais.","tob":true,"nota":null,"notax":"sem nota","ver":"BASE","sit":"conserto","sitx":"O romance funciona, mas o Asas recopiou 6 versões da Aerie com retrato vazio. Na reinstalação: instalar o Asas antes dos mods de combate ou fazer um patch que devolve retrato, classe e scripts.","mr":"b","multi":"O jogo base faz as parceiras brigarem e pede que você escolha. O Romance Cheats desliga isso. Quando o romance dela fica sério, vários mods encerram o deles (Isra, Fade, Nalia, Tashia, Sirene, Mazzy).","ci":"Insegura e ciumenta","cix":"Sofre calada, se compara com as outras e pede atenção; tem cenas de conflito no jogo base.","cs":"s","csx":"Adulta, e o romance vai até o fim no Trono de Bhaal, com futuro juntos no epílogo.","pen":"Fora da peneira (jogo base). Os mods dela: Asas 3,8 (fica com ajuste) e flertes 3,3 (fica)."},{"i":"jaheira","n":"Jaheira","rc":"Meia-elfa · guerreira e druida","orig":"base","de":"Jogo base (com o Pacote de flertes)","onde":"Capítulo 1: já está presa com você no calabouço do Irenicus.","quem":"Harpista firme, direta e mandona, mas com muito carinho escondido. Está de luto pelo marido, o Khalid, e o romance nasce devagar, entre brigas e cuidado.","tam":"Romance completo do jogo, com a trama dos Harpistas e dezenas de conversas; flertes extras.","tob":true,"nota":null,"notax":"sem nota","ver":"BASE","sit":"ok","sitx":"Instalado e funcionando.","mr":"b","multi":"O jogo base faz as parceiras brigarem e pede que você escolha. O Romance Cheats desliga isso. Vários mods encerram o deles quando o dela fica sério.","ci":"Orgulhosa e competitiva","cix":"Não implora: cobra uma escolha clara e enfrenta a rival de frente.","cs":"s","csx":"Adulta, e o romance vai até o fim no Trono de Bhaal.","pen":"Fora da peneira (jogo base). Amizade da Jaheira (mod) teve nota 3,6."},{"i":"viconia","n":"Viconia","rc":"Drow (elfa escura) · clériga de Shar","orig":"base","de":"Jogo base (com o Pacote de flertes)","onde":"Capítulo 2, no Distrito do Governo, prestes a ser queimada numa fogueira.","quem":"Elfa escura que fugiu do Subterrâneo: ácida, desconfiada e sedutora. Despreza fraqueza, mas aos poucos mostra um lado ferido e leal.","tam":"Romance completo do jogo, com dezenas de conversas; flertes extras.","tob":true,"nota":null,"notax":"sem nota","ver":"BASE","sit":"ok","sitx":"Instalado e funcionando.","mr":"b","multi":"O jogo base faz as parceiras brigarem e pede que você escolha. O Romance Cheats desliga isso. Vários mods encerram o deles quando o dela fica sério.","ci":"Possessiva e orgulhosa","cix":"Trata rival com desprezo e ameaça; quer você só para ela.","cs":"s","csx":"Adulta, e o romance vai até o fim no Trono de Bhaal.","pen":"Fora da peneira (jogo base). Amizade da Viconia (mod) teve nota 3,6."},{"i":"neera","n":"Neera","rc":"Meia-elfa · maga selvagem","orig":"base","de":"Jogo base (parte nova do BG2 aprimorado)","onde":"Capítulo 2, em Athkatla, fugindo dos Magos Vermelhos de Thay.","quem":"Alegre, distraída e falante, com uma magia que explode sem controle. Leve e engraçada, mas carrega culpa pelo que a magia dela já causou.","tam":"Romance do jogo aprimorado, menor que os clássicos, com conversas no Trono de Bhaal.","tob":true,"nota":null,"notax":"sem nota","ver":"BASE","sit":"ok","sitx":"Instalado e funcionando.","mr":"b","multi":"O script dela checa Aerie, Jaheira e Viconia e cancela um dos lados. O Romance Cheats desliga isso.","ci":"Tolerante e brincalhona","cix":"Leva na brincadeira e evita briga; o ciúme dela vira piada nervosa.","cs":"s","csx":"Adulta, e o romance chega ao fim no Trono de Bhaal.","pen":"Fora da peneira (jogo base)."},{"i":"hexxat","n":"Hexxat","rc":"Vampira · ladra","orig":"base","de":"Jogo base (parte nova do BG2 aprimorado)","onde":"Capítulo 2, no porão da Coroa de Cobre (Cortiços); pede ajuda numa tumba antiga.","quem":"Vampira fria, calculista e de humor seco. Fala pouco e guarda segredos, mas é fiel a quem conquista a confiança dela.","tam":"Romance do jogo aprimorado, curto, com final no Trono de Bhaal.","tob":true,"nota":null,"notax":"sem nota","ver":"BASE","sit":"ok","sitx":"Instalado e funcionando.","mr":"n","multi":"Com protagonista homem, os scripts do jogo base não fazem a Hexxat brigar com Aerie, Jaheira, Viconia ou Neera. Alguns mods (Corwin, Mazzy, Emily, Vienxay) ainda checam o romance dela.","ci":"Indiferente","cix":"Fria: trata as outras com desdém, não com ciúme aberto. Pode cansar e ir embora em silêncio.","cs":"t","csx":"Adulta e o romance vai até o fim, mas ela é vampira: o casamento teria de ser do nosso jeito (cerimônia à noite, sem templo da luz).","pen":"Fora da peneira (jogo base). Amizade da Hexxat (mod) teve nota 3,0."},{"i":"imoen","n":"Imoen","rc":"Humana · ladra que virou maga","orig":"mod","de":"Mod Imoen: amizade ou romance (ImoenRomance)","onde":"Capítulo 1, no calabouço do Irenicus; volta ao grupo no capítulo 4, em Spellhold. O romance começa com sonhos.","quem":"Brincalhona, debochada e leal desde a infância em Candlekeep. Irmã de criação do protagonista; o mod trata a relação de frente, com muito carinho e humor.","tam":"O maior de todos: ~10.200 falas, 11 conversas de amor, sonhos, fogueira, 6 lugares novos e casamento no Trono de Bhaal.","tob":true,"nota":4.5,"ver":"AJUSTE","sit":"conserto","sitx":"Instalada, mas 11 criaturas do mod sumiram (FINIMOEN e outras). Recolocar na reinstalação limpa. Já traduzida e revisada.","mr":"n","multi":"Instalada com a opção \"permitir vários romances\": ela não encerra ninguém. Só as reações aos sonhos podem encerrar Aerie, Jaheira ou Viconia, conforme a sua resposta.","ci":"Ciumenta e competitiva","cix":"Tem 63 falas provocando as outras parceiras. Prova: \"Você acha que eu não vejo o que está rolando entre você e a Aerie?\"","cs":"s","csx":"Adulta (idade já ajustada para 20 anos). O mod tem casamento e vários finais.","pen":"Nota 4,5 · Fica com ajuste. A melhor de toda a peneira.","al":"Romance com a irmã de criação (não de sangue); o mod trata isso abertamente."},{"i":"corwin","n":"Corwin","rc":"Humana · guerreira arqueira, capitã do Punho Flamejante","orig":"mod","de":"Mod O Amor Vence Tudo (LCA)","onde":"Capítulo 1: vem do Dragonspear e fica presa com você no calabouço do Irenicus.","quem":"Capitã disciplinada, direta e protetora, mãe da pequena Rohma. Séria no trabalho e calorosa a sós; o romance mistura dever, família e saudade de casa.","tam":"~10.800 falas no mod inteiro, mais de 200 conversas novas, missões próprias e final no Trono de Bhaal.","tob":true,"nota":4.2,"ver":"AJUSTE","sit":"conserto","sitx":"Instalada, mas 13 criaturas do mod sumiram e 3 scripts deram erro. O mod de cenas adultas dela (que você mandou manter) não entrou. Já traduzida e revisada.","mr":"s","multi":"Encerra os romances do jogo base que ainda não estão sérios; se algum já está sério, ela puxa uma conversa de escolha. Dá para desligar na instalação (opção do próprio mod).","ci":"Ciumenta e possessiva","cix":"Cobra na hora: \"Então por que a Aerie passa tanto tempo com você?\"","cs":"s","csx":"Adulta. Tem pedido de casamento e epílogo juntos no palácio.","pen":"Nota 4,2 · Fica com ajuste.","al":"O mod de cenas adultas é separado e fica fora desta página."},{"i":"isra","n":"Isra","rc":"Humana · paladina de Sune","orig":"mod","de":"Mod Isra, paladina de Sune","onde":"Capítulo 2, na Toca dos Sete Vales (Passeio de Waukeen). Pede reputação 10 ou mais e protagonista que não seja mau.","quem":"Paladina da deusa do amor e da beleza: calorosa, divertida e prática, nada pregadora. Tem dúvidas de fé de verdade e um passado que a persegue.","tam":"~5.350 falas: ~26 conversas no Amn e 7 no Trono de Bhaal.","tob":true,"nota":3.9,"ver":"FICA","sit":"ok","sitx":"Instalada e funcionando. Traduzida pela API, falta revisão.","mr":"s","multi":"Se outro romance fica sério, o dela acaba; se o dela fica sério, os outros do jogo base acabam. Tem conversas de escolha com Neera, Rasaad, Dorn e Hexxat.","ci":"Orgulhosa, um pouco ciumenta","cix":"Responde com farpa elegante: \"Ciúme? Eu me preocupo com os seus olhos se você acha aquela mulher bonita.\"","cs":"s","csx":"Adulta (21 anos). Os epílogos têm casamento em Athkatla.","pen":"Nota 3,9 · Fica.","al":"Cenas íntimas leves (beijos, insinuação), nada explícito."},{"i":"ninde","n":"Ninde","rc":"Elfa do sol · necromante","orig":"mod","de":"Mod Ninde, a necromante","onde":"Capítulos 2 e 3, no covil da Bodhi, só se você ficar do lado do Aran Linvail. O romance começa depois de Brynnlaw.","quem":"Nobre élfica mimada, vaidosa e de língua venenosa, com um passado sombrio. Uma das escritas mais afiadas: o romance é difícil e cheio de deboche.","tam":"~3.600 falas: ~17 conversas de amor no Amn e 6 no Trono de Bhaal.","tob":true,"nota":4.1,"ver":"AJUSTE","sit":"conserto","sitx":"Instalada, mas 4 criaturas do mod sumiram. Recolocar e conferir as falas adaptadas. Traduzida pela API, falta revisão.","mr":"n","multi":"Não tem regra própria: não encerra ninguém. Hoje o crossmod nº 2 a cancela com outros mods; ele sai na reinstalação.","ci":"Competitiva e orgulhosa","cix":"Debocha da rival em público: \"Suas tentativas de colégio de conquistá-lo são muito divertidas.\"","cs":"t","csx":"Adulta, mas o final do mod fica em aberto. O casamento seria uma missão nossa.","pen":"Nota 4,1 · Fica com ajuste.","al":"Conteúdo adulto sem detalhe gráfico."},{"i":"fade","n":"Fade","rc":"Fey'ri (elfa com sangue demoníaco) · ladra","orig":"mod","de":"Mod Fade","onde":"Capítulos 2 e 3, pelo Aran Linvail (Ladrões das Sombras). Se você trair o Aran, ela ataca.","quem":"Tenente dos Ladrões das Sombras: sarcástica, orgulhosa da herança e de pavio curto. Tem uma missão contra um demônio ligado ao passado dela.","tam":"~4.200 falas, 31 conversas de amor. Só no Amn: a parte do Trono de Bhaal nunca saiu.","tob":false,"nota":3.6,"ver":"AJUSTE","sit":"conserto","sitx":"Instalada, mas uma criatura de cena (E3FADE13) sumiu. Recolocar e revisar a tradução feita pela API.","mr":"s","multi":"Se o dela fica sério, encerra Aerie, Jaheira e Viconia; se uma delas fica séria antes, o dela acaba. Hoje o crossmod nº 2 também a cancela.","ci":"Orgulhosa e competitiva","cix":"Briga com a Viconia: \"Seu ciúme constante deixa um ar amargo...\"","cs":"t","csx":"Adulta, mas o mod não tem final nem Trono de Bhaal. O casamento seria todo nosso.","pen":"Nota 3,6 · Fica com ajuste.","al":"Piadas e insinuações picantes no romance."},{"i":"sirene","n":"Sirene","rc":"Tiefling (sangue demoníaco) · paladina de Ilmater","orig":"mod","de":"Mod Sirene, paladina de Ilmater","onde":"Capítulo 2, no Distrito dos Templos; depois fica no templo de Ilmater, nos Cortiços.","quem":"Paladina gentil e séria que esconde os chifres. Insegura com o próprio sangue, luta para ser boa. Uma das melhores escritas da peneira.","tam":"~3.900 falas: 21 conversas no Amn e 7 no Trono de Bhaal, com epílogo.","tob":true,"nota":3.4,"ver":"AJUSTE","sit":"falhou","sitx":"Não instalou: faltou um diálogo vazio que o mod espera. Na reinstalação, criar esse arquivo antes e religar os 3.771 textos já traduzidos pelo texto em inglês.","mr":"s","multi":"Se ela ainda não está séria e outra está, o dela acaba; se o dela fica sério, encerra os outros do jogo base. Tem conversa de escolha.","ci":"Tolerante e insegura","cix":"Prefere ceder a brigar: \"A Aerie também é querida para mim... cuide bem dela.\"","cs":"s","csx":"Adulta. Os epílogos têm casamento ou união sem casamento.","pen":"Nota 3,4 · Fica com ajuste (reinstalar)."},{"i":"mazzy","n":"Mazzy","rc":"Halfling · guerreira (Espada Verdadeira)","orig":"mod","de":"Mod Romance da Mazzy (The Artisan)","onde":"Capítulo 2, nas Colinas de Umar, no templo em ruínas. O romance pede reputação 15 ou mais.","quem":"Nobre, honrada e exigente consigo mesma; sonha ser cavaleira. A voz dela é fiel ao jogo, e o romance é leve e bonito.","tam":"~1.000 falas: 20 conversas no Amn e 8 no Trono de Bhaal, com epílogo romântico.","tob":true,"nota":3.8,"ver":"FICA","sit":"ok","sitx":"Instalada e funcionando. Traduzida pela API, falta revisão.","mr":"s","multi":"Se ela ainda não está séria e outra do jogo base está, o dela acaba; se o dela fica sério, encerra as outras. Não tem conversa de conflito.","ci":"Orgulhosa e insegura","cix":"Esconde o que sente por honra: \"Seria um escândalo se eu sentisse isso.\"","cs":"s","csx":"Adulta. O epílogo diz que vocês logo se casam.","pen":"Nota 3,8 · Fica."},{"i":"nalia","n":"Nalia","rc":"Humana · ladra que virou maga","orig":"mod","de":"Mods Romance da Nalia (Arnel) e Nalia: romance no Trono de Bhaal","onde":"Capítulo 2, na Coroa de Cobre (Cortiços); a família dela é dona do castelo de'Arnise, o seu futuro lar.","quem":"Nobre idealista que quer ajudar os pobres; um pouco ingênua e muito decidida. O romance passa pelo luto do pai e pela defesa do castelo.","tam":"~1.000 falas no Amn (27 conversas) e ~800 no Trono de Bhaal (18 conversas, com anel de noivado).","tob":true,"nota":3.0,"ver":"AJUSTE","sit":"conserto","sitx":"Instalada, mas na ordem errada: o mod do Amn sobrescreve o do Trono de Bhaal, e a versão deste tem um defeito. Reinstalar na ordem certa e traduzir (~970 textos).","mr":"s","multi":"No Amn: se outra do jogo base fica séria, o dela acaba; se o dela fica sério, encerra as outras. Usa a mesma marca da Tashia. Hoje o crossmod nº 2 também a cancela.","ci":"Tolerante e orgulhosa","cix":"Aceita a decisão com dignidade: \"Se você quiser desfazer, a decisão é sua.\"","cs":"s","csx":"Adulta. Tem casamento na fortaleza e epílogos como esposa.","pen":"Nota 3,0 · Fica com ajuste (os dois mods).","al":"Cena de banho leve, sem nada explícito."},{"i":"tashia","n":"Tashia","rc":"Elfa · feiticeira","orig":"mod","de":"Mod Tashia, a feiticeira do norte","onde":"Capítulos 2 e 3, na estalagem de Trademeet.","quem":"Elfa alegre e gentil do extremo norte gelado, contadora de histórias, com charadas para o Jan e dicas de combate. Simples e um pouco melosa.","tam":"~1.800 falas, 23 conversas de amor; continua no Trono de Bhaal, com 3 finais.","tob":true,"nota":2.9,"ver":"AJUSTE","sit":"falhou","sitx":"Não instalou (versão errada). Reinstalar com a versão 1.5 e só um dos componentes, para não aparecerem duas Tashias.","mr":"s","multi":"Se o dela fica sério, encerra Aerie, Jaheira, Viconia e Nalia; mais tarde, se uma delas já está séria, o dela acaba.","ci":"Tolerante","cix":"Carinhosa e sem cenas de ciúme no texto; reage com tristeza, não com briga.","cs":"s","csx":"Adulta. O final mostra os dois viajando juntos, com um filho.","pen":"Nota 2,9 · Fica com ajuste (reinstalar)."},{"i":"sheena","n":"Sheena","rc":"Meio-dragão vermelha · guerreira e maga","orig":"mod","de":"Mod Sheena, a meio-dragão","onde":"Capítulo 2 ou depois, presa no covil do dragão Firkraag (Colinas de Windspear).","quem":"Dama nobre com sangue de dragão, envergonhada da própria forma de fera. Briga por dentro entre a dama e o monstro.","tam":"~1.450 falas no mod; 7 conversas de amor. Não vai ao Trono de Bhaal.","tob":false,"nota":3.2,"ver":"AJUSTE","sit":"conserto","sitx":"Instalada, mas com uma fala quebrada (texto indefinido). Consertar o texto na reinstalação. Traduzida pela API, falta revisão.","mr":"f","multi":"Só não começa se Aerie, Jaheira ou Viconia já estiverem sérias. Depois de começar, não encerra ninguém.","ci":"Insegura e orgulhosa","cix":"Mal acredita que alguém a ache bonita; sofre calada.","cs":"t","csx":"Adulta (cerca de 25 anos). O mod termina num laço para a vida toda, mas não tem Trono de Bhaal: o casamento seria nosso.","pen":"Nota 3,2 · Fica com ajuste."},{"i":"emily","n":"Emily","rc":"Aasimar meia-elfa · patrulheira","orig":"mod","de":"Mod Companheiros da Skitia","onde":"Capítulo 2, numa estalagem do Passeio de Waukeen; tem missão para ser herdeira da família.","quem":"Doce, meio desajeitada e presa às tradições da família nobre. Filha bastarda e devota de Sune.","tam":"~1.800 falas de romance: ~13 conversas no Amn e 5 ou mais no Trono de Bhaal.","tob":true,"nota":3.8,"ver":"AJUSTE","sit":"falhou","sitx":"Não instalou: o jogo bateu no limite de 256 classes. Reinstalar o pacote da Skitia antes dos pacotes de classes, abrindo vaga.","mr":"s","multi":"Se outro romance está sério, o dela acaba; quando o dela fica sério, encerra os que estão começando (checa 15 romances).","ci":"Insegura e tolerante","cix":"Pede exclusividade com jeito: \"Para eu ficar bem com isso, tem que ser só nós dois.\"","cs":"s","csx":"Adulta. O epílogo tem casamento em Darromar.","pen":"Nota 3,8 (pacote da Skitia) · Fica com ajuste (reinstalar)."},{"i":"vienxay","n":"Vienxay","rc":"Elfa · maga e ladra","orig":"mod","de":"Mod Companheiros da Skitia","onde":"Capítulo 2, no Passeio de Waukeen, presa por um guarda; procura um livro de Myth Drannor.","quem":"Arrogante, vaidosa e certa de que é superior a todos. Por baixo, tem um lado sentimental que esconde a sete chaves.","tam":"~1.600 falas: ~17 conversas no Amn e 4 ou mais no Trono de Bhaal.","tob":true,"nota":3.8,"ver":"AJUSTE","sit":"falhou","sitx":"Não instalou (limite de 256 classes); só a música e o retrato entraram. Reinstalar o pacote antes dos pacotes de classes.","mr":"s","multi":"Mesma regra da Emily: bloqueia e encerra os outros 15 romances checados.","ci":"Possessiva e orgulhosa","cix":"Não divide: \"Eu não vou dividir a sua atenção. Sou eu ou elas.\"","cs":"s","csx":"Adulta. O epílogo tem casamento com o protagonista.","pen":"Nota 3,8 (pacote da Skitia) · Fica com ajuste (reinstalar).","al":"Uma cena íntima leve no riacho, sem detalhe."},{"i":"recorder","n":"Recorder","rc":"Gnoma · barda","orig":"mod","de":"Mod Companheiros da Skitia","onde":"Amn, no pacote da Skitia (o lugar exato será conferido na reinstalação).","quem":"Gnoma barda curiosa que anota tudo o que vê; leve e simpática. O romance pede protagonista que não seja mau.","tam":"Romance menor do pacote (tamanho a conferir na reinstalação).","tob":false,"nota":3.8,"ver":"AJUSTE","sit":"falhou","sitx":"Não instalou (limite de 256 classes), junto com todo o pacote da Skitia.","mr":"s","multi":"Provavelmente a mesma regra da Emily e da Vienxay (mesmo pacote); conferir na reinstalação.","ci":"Tolerante (a conferir)","cix":"Pelo jeito leve dela, mais curiosa que ciumenta; conferir no texto depois da reinstalação.","cs":"t","csx":"Adulta. Falta conferir se o romance dela chega a um final junto.","pen":"Nota 3,8 (pacote da Skitia) · Fica com ajuste (reinstalar)."},{"i":"branwen","n":"Branwen","rc":"Humana · clériga de Tempus","orig":"mod","de":"Mod Branwen","onde":"Capítulo 2, no Distrito da Ponte; no Trono de Bhaal, volta pelo Espírito do Destino.","quem":"Guerreira nórdica do primeiro jogo, franca, bem-humorada e segura de si. Voz forte e engraçada.","tam":"~1.700 falas no mod: 4 conversas de amor e flertes no Amn; 2 conversas e flertes no Trono de Bhaal.","tob":true,"nota":3.8,"ver":"FICA","sit":"ok","sitx":"Instalada e funcionando, ainda em inglês (~1.450 textos para traduzir).","mr":"s","multi":"Se Aerie, Jaheira ou Viconia já está séria, ela desiste; se o dela fica sério, encerra as que estão começando.","ci":"Tolerante e orgulhosa","cix":"Segura de si: gosta de ser olhada, não fica vigiando ninguém.","cs":"s","csx":"Adulta. O epílogo deixa os dois juntos para sempre.","pen":"Nota 3,8 · Fica."},{"i":"tyris","n":"Tyris Flare","rc":"Humana · guerreira (depois maga)","orig":"mod","de":"Mod Tyris Flare, a amazona","onde":"Capítulo 2, nas Colinas de Umar, perto da caverna.","quem":"Amazona ruiva arrancada de outro mundo: orgulhosa, impetuosa e sarcástica, com saudade de casa e sede de vingança. Tem voz gravada.","tam":"~2.000 falas: ~23 conversas no Amn e 8 no Trono de Bhaal.","tob":true,"nota":3.2,"ver":"FICA","sit":"ok","sitx":"Instalada e funcionando, ainda em inglês (~1.865 textos).","mr":"s","multi":"A mais dura: quando o dela fica sério, encerra Aerie, Jaheira, Viconia, Neera e Dorn, mesmo se já estiverem sérios. Tem brigas próprias.","ci":"Ciumenta e competitiva","cix":"Provoca a rival na cara: \"Aerie, querida, você acha mesmo que ele gosta disso?\"","cs":"s","csx":"Adulta. Os epílogos são juntos, com variações de família.","pen":"Nota 3,2 · Fica.","al":"Flertes picantes, sem nada explícito."},{"i":"kim","n":"Kim","rc":"Humana · ladra (pirata)","orig":"mod","de":"Mod Kim, a pirata","onde":"Capítulo 2, nas Docas de Athkatla, com os Ladrões das Sombras.","quem":"Pirata atrevida, brincalhona e intrometida, com histórias de tesouros lendários e apelidos carinhosos.","tam":"~2.500 falas no mod; ~13 conversas de amor. O romance não segue no Trono de Bhaal.","tob":false,"nota":3.2,"ver":"AJUSTE","sit":"conserto","sitx":"Instalada, mas tem um relógio em que ela vai embora sozinha. Tirar o relógio (já decidido). Ainda em inglês (~2.270 textos).","mr":"s","multi":"Se Tashia, Jaheira, Aerie, Viconia ou Imoen está séria, o dela acaba; se o dela fica sério, as cinco acabam de uma vez.","ci":"Ciumenta","cix":"Interroga: \"Então você é desses viciados em amor? Não sei se gosto disso.\"","cs":"n","csx":"Do jeito que o mod é, não: o romance dela não chega ao Trono de Bhaal. Só com um patch nosso.","pen":"Nota 3,2 · Fica com ajuste."},{"i":"kiara","n":"Kiara","rc":"Humana · monja","orig":"mod","de":"Mod Kiara e Zaiya","onde":"Capítulo 2, nos Cortiços: primeiro você salva a Zaiya num navio de escravos; a Kiara só entra se a Zaiya estiver viva no grupo.","quem":"Monja feroz, sensual e orgulhosa, de passado sombrio. O romance pode levar à redenção dela.","tam":"Um dos maiores: ~1.100 falas no Amn e ~330 no Trono de Bhaal.","tob":true,"nota":2.7,"ver":"AJUSTE","sit":"ok","sitx":"Instalada e funcionando, ainda em inglês (~2.176 textos). Conferir itens e poderes apelões.","mr":"s","multi":"Quando o dela fica sério, encerra Jaheira, Aerie, Nalia, Viconia, Tashia e Imoen, mesmo se já estiverem sérias.","ci":"Orgulhosa e competitiva","cix":"Ataca a rival sem dó, inclusive a Jaheira.","cs":"s","csx":"Adulta. O epílogo é juntos, com final agridoce.","pen":"Nota 2,7 · Fica com ajuste.","al":"Cenas íntimas descritas em texto, sem detalhe gráfico."},{"i":"dace","n":"Dace Linton","rc":"Humana · caçadora de recompensas (ladra)","orig":"mod","de":"Mod Dace Linton","onde":"Capítulo 2, nos degraus do Passeio de Waukeen.","quem":"Caçadora de recompensas irônica e falante, com humor ácido e cínico. Tem cerca de 33 anos e não gosta de protagonista certinho demais.","tam":"~2.760 falas no mod; ~12 conversas de amor; continua no Trono de Bhaal.","tob":true,"nota":3.8,"ver":"FICA","sit":"ok","sitx":"Instalada e funcionando, ainda em inglês. O sotaque dela encarece a tradução.","mr":"f","multi":"Não encerra ninguém. Se Aerie, Jaheira ou Viconia já está séria quando chega a vez dela, ela vira só amiga.","ci":"Indiferente e tolerante","cix":"Debocha: \"Você achou mesmo que eu ia ter ciúme dela?\"","cs":"s","csx":"Adulta. Tem epílogo \"para sempre\" juntos.","pen":"Nota 3,8 · Fica."},{"i":"larsha","n":"Larsha","rc":"Dríade · arqueira","orig":"mod","de":"Mod Larsha, a dríade","onde":"No bosque encantado das Colinas de Windspear, quando as colinas abrem.","quem":"Dríade tímida e devota que protege a natureza; gagueja e exige que você não siga um caminho sombrio. Detesta anões e vampiros.","tam":"Curto: ~270 falas no mod, 3 conversas de amor, quase todas já no Trono de Bhaal.","tob":true,"nota":2.3,"ver":"TROCAR","sit":"ok","sitx":"Instalada e funcionando (em inglês). Pela peneira, o mod sai e vira uma missão nossa com a Larsha.","mr":"s","multi":"Só aceita se Aerie, Jaheira e Viconia não estiverem sérias; se você escolhe a Larsha, a outra acaba; se você a trai, ela vai embora.","ci":"Possessiva e orgulhosa","cix":"Não perdoa: \"Eu te avisei! Você me traiu!\"","cs":"t","csx":"Adulta (dríade imortal). Tem bênção de união, mas sem epílogo; com a missão nossa, o final seria escrito por nós.","pen":"Nota 2,3 · Trocar por missão nossa."},{"i":"sharteel","n":"Shar-Teel","rc":"Humana · guerreira","orig":"mod","de":"Mod Companheiros do BG1 no BG2","onde":"Capítulo 2, nos poços de luta da Coroa de Cobre. O romance começa depois de uma luta com ela.","quem":"Guerreira brutal do primeiro jogo, que ama briga e diz odiar homens. Esconde os sentimentos em público e só se abre a sós.","tam":"~930 falas de romance, 14 conversas e conversas à noite; continua no Trono de Bhaal, com epílogo.","tob":true,"nota":3.7,"ver":"AJUSTE","sit":"ok","sitx":"Instalada e funcionando, ainda em inglês (parte do maior pacote de tradução).","mr":"s","multi":"Quando você aceita ficar só com ela, encerra Jaheira, Aerie, Viconia, Nalia e Imoen.","ci":"Possessiva e orgulhosa","cix":"Exige exclusividade: \"Agora você é meu. Seus casos por fora acabam hoje.\"","cs":"s","csx":"Adulta. O romance tem epílogo juntos.","pen":"Nota 3,7 (pacote inteiro) · Fica com ajuste.","al":"Romance intenso, com conteúdo adulto (o autor marca como 18+)."},{"i":"safana","n":"Safana","rc":"Humana · ladra","orig":"mod","de":"Mod Safana em Amn","onde":"Começo de Amn, junto com o Gaelan Bayle.","quem":"A ladra galanteadora do primeiro jogo: irônica, vaidosa e interesseira, mas com charme de sobra.","tam":"Muito curto: ~320 falas no mod e uma conversa de romance.","tob":false,"nota":2.1,"ver":"TROCAR","sit":"falhou","sitx":"Não instala no BG2 puro: o mod exige o EET (BG1 + BG2 juntos). Pela peneira, vira missão nossa, com romance.","mr":"n","multi":"O mod não tem regra contra outros romances.","ci":"Orgulhosa","cix":"Faz charme e foge: \"Não consigo pensar em romance com ninguém agora.\"","cs":"t","csx":"Adulta. O romance seria escrito por nós na missão \"Safana em Amn\".","pen":"Nota 2,1 · Trocar por missão nossa."}],"fora":[["Chloe","o romance dela é só para protagonista mulher."],["Xulaye, Keto, Chiara, Alassa, Ehlastra, Silver Star, Sime, Yasraena, Valen, Zaiya e Helga","são companheiras sem romance com o protagonista (só amizade ou flerte solto)."],["Kiyone","o romance dela é com o Kova, não com você."],["Rose","exige o EET e saiu na peneira."],["Encontros românticos","são 55 encontros avulsos com gente do mundo, não parceiras."]]};
+const TOPICO = 'https://ntfy.sh/bg2mods-6a53ecfcf5434957-romances';
+const CHAVE = 'bg2rom-' + D.versao;
+const VER = {FICA: 'FICA', AJUSTE: 'AJUSTAR', TROCAR: 'TROCAR', SAI: 'SAI', BASE: 'JOGO BASE'};
+const SIT = {ok: ['Funciona agora', '#3f8f39', 'i-ok'], conserto: ['Precisa conserto', '#b07a10', 'i-conserto'], falhou: ['Não instalou', '#c0392b', 'i-falhou']};
+const RESP = {q: ['Quero', '#d2547d'], t: ['Talvez', '#c79a3c'], n: ['Não quero', '#7d7566']};
+const MULTI = {n: 'Sem regra própria', f: 'Regra fraca', s: 'Tem regra própria', b: 'Regra do jogo base'};
+const CASA = {s: 'Sim', t: 'Talvez', n: 'Não'};
+let esc = {r: {}, recado: ''};
+try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.r) esc = s; } catch (e) {}
+const filtro = {o: '', s: '', tob: false, sem: false, q: ''};
+const esc_ = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const nota = n => n.toFixed(1).replace('.', ',');
+function cartao(p){
+  const sit = SIT[p.sit];
+  const nf = p.nota != null ? `<div class="nfinal"><div>${nota(p.nota)}<small>de 5</small></div></div>`
+    : `<div class="nfinal sem"><div>${esc_(p.notax || 'sem nota')}</div></div>`;
+  return `<article class="par v-${p.ver}" id="p-${p.i}" data-i="${p.i}">
+  <div class="lado-ret">
+    <div class="moldura"><img loading="lazy" src="img/${p.i}.jpg" alt="Retrato de ${esc_(p.n)}"><div class="carimbo">${VER[p.ver]}</div></div>
+    ${nf}
+    <div class="selos">${p.orig === 'base' ? '<span class="selo">Jogo base</span>' : '<span class="selo">Mod</span>'}${p.tob ? '<span class="selo">Até o Trono de Bhaal</span>' : ''}</div>
+  </div>
+  <div class="corpo">
+    <h3>${esc_(p.n)}</h3><div class="sub">${esc_(p.rc)}</div>
+    <p class="resumo">${esc_(p.quem)}</p>
+    <dl class="fatos">
+      <dt><svg><use href="#i-pergaminho"/></svg>De onde vem</dt><dd>${esc_(p.de)}</dd>
+      <dt><svg><use href="#i-mapa"/></svg>Onde aparece</dt><dd>${esc_(p.onde)}</dd>
+      <dt><svg><use href="#i-livro"/></svg>Tamanho</dt><dd>${esc_(p.tam)}</dd>
+    </dl>
+    <p class="sit ${p.sit}"><svg><use href="#${sit[2]}"/></svg><span><b>${sit[0]}</b>${esc_(p.sitx)}</span></p>
+    <div class="caixas">
+      <p class="cx multi-${p.mr}"><b><svg><use href="#i-cor"/></svg>Vários romances</b><span class="et">${MULTI[p.mr]}</span><br>${esc_(p.multi)}</p>
+      <p class="cx"><b><svg><use href="#i-chama"/></svg>Ciúme</b><span class="et">${esc_(p.ci)}</span><br>${esc_(p.cix)}</p>
+      <p class="cx casa-${p.cs}"><b><svg><use href="#i-anel"/></svg>Pode casar?</b><span class="et">${CASA[p.cs]}</span><br>${esc_(p.csx)}</p>
+      <p class="cx"><b><svg><use href="#i-coroa"/></svg>Peneira</b>${esc_(p.pen)}</p>
+    </div>
+    ${p.al ? `<p class="al"><b>Atenção: </b>${esc_(p.al)}</p>` : ''}
+    <div class="bts">${Object.keys(RESP).map(k => `<button class="${k}" data-r="${k}"><svg><use href="#i-${k}"/></svg>${RESP[k][0]}</button>`).join('')}</div>
+  </div></article>`;
+}
+function marcar(el){
+  const r = esc.r[el.dataset.i] || '';
+  el.classList.remove('r-q', 'r-t', 'r-n'); if (r) el.classList.add('r-' + r);
+  el.querySelectorAll('.bts button').forEach(b => b.classList.toggle('on', b.dataset.r === r));
+}
+function placar(){
+  const n = D.par.filter(p => esc.r[p.i]).length;
+  document.getElementById('nResp').textContent = n;
+  document.getElementById('nTot').textContent = D.par.length;
+  document.getElementById('barra').style.width = (100 * n / D.par.length) + '%';
+  const c = {q: 0, t: 0, n: 0}; Object.values(esc.r).forEach(r => c[r] = (c[r] || 0) + 1);
+  document.getElementById('contas').innerHTML = Object.keys(RESP).map(k => `<div class="conta"><span class="pt" style="background:${RESP[k][1]}"></span><span>${RESP[k][0]}</span><b>${c[k] || 0}</b></div>`).join('')
+    + `<div class="conta"><span class="pt" style="background:#2a1f15"></span><span>Sem resposta</span><b>${D.par.length - n}</b></div>`;
+}
+function salvar(){ esc.recado = document.getElementById('recado').value; localStorage.setItem(CHAVE, JSON.stringify(esc)); placar(); }
+function filtrar(){
+  let vis = 0;
+  document.querySelectorAll('.par').forEach(el => {
+    const p = MAP[el.dataset.i];
+    const ok = (!filtro.o || p.orig === filtro.o) && (!filtro.s || p.sit === filtro.s) && (!filtro.tob || p.tob) && (!filtro.sem || !esc.r[p.i])
+      && (!filtro.q || (p.n + ' ' + p.de).toLowerCase().includes(filtro.q));
+    el.classList.toggle('oculto', !ok); if (ok) vis++;
+  });
+  document.getElementById('vazio').classList.toggle('oculto', vis > 0);
+}
+const MAP = {}; D.par.forEach(p => MAP[p.i] = p);
+document.getElementById('grade').innerHTML = D.par.map(cartao).join('');
+document.querySelectorAll('.par').forEach(el => {
+  marcar(el);
+  el.querySelectorAll('.bts button').forEach(b => b.onclick = () => {
+    const i = el.dataset.i; esc.r[i] = esc.r[i] === b.dataset.r ? '' : b.dataset.r; if (!esc.r[i]) delete esc.r[i];
+    marcar(el); salvar(); filtrar();
+  });
+});
+function chips(id, opcoes, chave){
+  const box = document.getElementById(id);
+  box.innerHTML = `<button class="chip on" data-k="">Todas</button>` + opcoes.map(([k, t]) => `<button class="chip" data-k="${k}">${t}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { filtro[chave] = b.dataset.k; box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); filtrar(); });
+}
+const cnt = f => D.par.filter(f).length;
+chips('fO', [['base', `Jogo base (${cnt(p => p.orig === 'base')})`], ['mod', `Mods (${cnt(p => p.orig === 'mod')})`]], 'o');
+chips('fS', Object.keys(SIT).map(s => [s, `${SIT[s][0]} (${cnt(p => p.sit === s)})`]), 's');
+document.getElementById('fTob').onclick = e => { filtro.tob = !filtro.tob; e.target.classList.toggle('on', filtro.tob); filtrar(); };
+document.getElementById('fSem').onclick = e => { filtro.sem = !filtro.sem; e.target.classList.toggle('on', filtro.sem); filtrar(); };
+document.getElementById('busca').oninput = e => { filtro.q = e.target.value.trim().toLowerCase(); filtrar(); };
+const ord = D.par.filter(p => p.nota != null).sort((a, b) => b.nota - a.nota || a.n.localeCompare(b.n));
+const corte = ord.length > 4 ? ord[4].nota : 0, acima = ord.filter(p => p.nota > corte), emp = ord.filter(p => p.nota === corte);
+const item = p => `<li><a href="#p-${p.i}"><span>${esc_(p.n)}</span><em>${nota(p.nota)}</em></a></li>`;
+document.getElementById('top').innerHTML = (acima.length + emp.length <= 5 ? acima.concat(emp) : acima).map(item).join('');
+if (acima.length + emp.length > 5) document.getElementById('top').insertAdjacentHTML('afterend', `<p>Empatadas em <b>${nota(corte)}</b>: ${emp.map(p => `<a href="#p-${p.i}" style="color:#fff3d6">${esc_(p.n)}</a>`).join(', ')}.</p>`);
+document.getElementById('resumoN').innerHTML = `<b>${D.par.length}</b> parceiras: <b>${cnt(p => p.orig === 'base')}</b> do jogo base e <b>${cnt(p => p.orig === 'mod')}</b> de mods.`;
+document.querySelectorAll('.lista-top a').forEach(a => a.onclick = () => {
+  Object.assign(filtro, {o: '', s: '', tob: false, sem: false, q: ''}); document.getElementById('busca').value = '';
+  document.querySelectorAll('#fO .chip, #fS .chip').forEach(x => x.classList.toggle('on', x.dataset.k === ''));
+  document.getElementById('fTob').classList.remove('on'); document.getElementById('fSem').classList.remove('on'); filtrar();
+});
+document.getElementById('vagas').innerHTML = [1, 2, 3].map(n => `<div class="vaga"><div class="moldura"><div class="silh"><svg><use href="#i-pessoa"/></svg></div></div>
+  <h3>Vaga ${n}</h3><p>Em breve</p></div>`).join('');
+document.getElementById('fora').innerHTML = `<h2>Ficaram de fora desta lista</h2>` + D.fora.map(f => `<p><b>${esc_(f[0])}</b>: ${esc_(f[1])}</p>`).join('');
+document.getElementById('recado').value = esc.recado || '';
+document.getElementById('recado').oninput = salvar;
+document.getElementById('enviar').onclick = async () => {
+  const st = document.getElementById('status'); st.textContent = 'Enviando...';
+  salvar();
+  const corpo = JSON.stringify({v: 1, ver: D.versao, t: Date.now(), quando: new Date().toLocaleString('pt-BR'), r: esc.r, recado: esc.recado || ''});
+  try {
+    const resp = await fetch(TOPICO, {method: 'POST', body: corpo});
+    if (!resp.ok) throw new Error(resp.status);
+    st.textContent = 'Enviado! Chegou para mim. Pode mexer e enviar de novo quando quiser.';
+  } catch (e) {
+    st.textContent = 'Não consegui enviar. Confira a internet e tente de novo (suas marcas continuam salvas).';
+  }
+};
+placar(); filtrar();
+</script>
+</body>
+</html>
